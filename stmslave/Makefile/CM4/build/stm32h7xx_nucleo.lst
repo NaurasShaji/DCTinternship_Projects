@@ -1,0 +1,2525 @@
+ARM GAS  /tmp/ccJAZzc1.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 27, 1
+   3              		.eabi_attribute 28, 1
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32h7xx_nucleo.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.COM1_MspInit,"ax",%progbits
+  18              		.align	1
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv4-sp-d16
+  25              	COM1_MspInit:
+  26              	.LVL0:
+  27              	.LFB150:
+  28              		.file 1 "../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c"
+   1:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+   2:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   ******************************************************************************
+   3:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @file    stm32h7xx_nucleo.c
+   4:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @author  MCD Application Team
+   5:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief   This file provides set of firmware functions to manage:
+   6:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          - LEDs and push-button available on STM32H7xx-Nucleo Kit
+   7:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            from STMicroelectronics
+   8:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   ******************************************************************************
+   9:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @attention
+  10:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *
+  11:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * Copyright (c) 2018 STMicroelectronics.
+  12:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * All rights reserved.
+  13:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *
+  14:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  15:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * in the root directory of this software component.
+  16:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  17:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *
+  18:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   ******************************************************************************
+  19:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  20:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  21:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /* Includes ------------------------------------------------------------------*/
+  22:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #include "stm32h7xx_nucleo.h"
+  23:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  24:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @addtogroup BSP
+  25:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  26:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  27:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  28:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @addtogroup STM32H7XX_NUCLEO
+  29:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  30:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ARM GAS  /tmp/ccJAZzc1.s 			page 2
+
+
+  31:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  32:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @addtogroup STM32H7XX_NUCLEO_LOW_LEVEL
+  33:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief This file provides set of firmware functions to manage Leds and push-button
+  34:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *        available on STM32H7xx-Nucleo Kit from STMicroelectronics.
+  35:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  36:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  37:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  38:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Private_Defines LOW LEVEL Private Defines
+  39:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  40:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  41:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  42:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+  43:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+  44:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  45:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  46:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Private_TypesDefinitions LOW LEVEL Private Typedef
+  47:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  48:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  49:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** typedef void (* BSP_EXTI_LineCallback) (void);
+  50:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+  51:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+  52:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  53:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  54:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Exported_Variables LOW LEVEL Exported Variables
+  55:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  56:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  57:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** EXTI_HandleTypeDef hpb_exti[BUTTONn];
+  58:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_BSP_COM_FEATURE > 0)
+  59:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** UART_HandleTypeDef hcom_uart[COMn];
+  60:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** USART_TypeDef* COM_USART[COMn]   = {COM1_UART};
+  61:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif
+  62:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+  63:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+  64:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  65:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Private_Variables LOW LEVEL Private Variables
+  66:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  67:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  68:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static GPIO_TypeDef* LED_PORT[LEDn] = {LED1_GPIO_PORT,
+  69:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****                                        LED2_GPIO_PORT,
+  70:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****                                        LED3_GPIO_PORT};
+  71:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  72:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static const uint16_t LED_PIN[LEDn] = {LED1_PIN,
+  73:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****                                        LED2_PIN,
+  74:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****                                        LED3_PIN};
+  75:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  76:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static GPIO_TypeDef* BUTTON_PORT[BUTTONn] = {BUTTON_USER_GPIO_PORT};
+  77:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static const uint16_t BUTTON_PIN[BUTTONn] = {BUTTON_USER_PIN};
+  78:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static const IRQn_Type BUTTON_IRQn[BUTTONn] = {BUTTON_USER_EXTI_IRQn};
+  79:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  80:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  81:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  82:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_BSP_COM_FEATURE > 0)
+  83:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   #if (USE_COM_LOG > 0)
+  84:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****      static COM_TypeDef COM_ActiveLogPort = COM1;
+  85:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   #endif
+  86:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   #if (USE_HAL_UART_REGISTER_CALLBACKS == 1)
+  87:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****      static uint32_t IsComMspCbValid[COMn] = {0};
+ARM GAS  /tmp/ccJAZzc1.s 			page 3
+
+
+  88:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   #endif
+  89:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif
+  90:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  91:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+  92:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+  93:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  94:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+  95:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Private_FunctionPrototypes LOW LEVEL Private functions Pro
+  96:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+  97:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+  98:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void BUTTON_USER_EXTI_Callback(void);
+  99:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_BSP_COM_FEATURE > 0)
+ 100:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void COM1_MspInit(UART_HandleTypeDef *huart);
+ 101:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void COM1_MspDeInit(UART_HandleTypeDef *huart);
+ 102:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif
+ 103:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 104:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+ 105:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 106:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 107:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Exported_Functions LOW LEVEL Exported Functions
+ 108:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+ 109:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 110:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 111:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 112:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  This method returns the STM32H7XX NUCLEO BSP Driver revision
+ 113:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval version: 0xXYZR (8bits for each decimal, R for RC)
+ 114:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 115:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_GetVersion(void)
+ 116:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 117:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return (int32_t)STM32H7XX_NUCLEO_BSP_VERSION;
+ 118:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 119:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 120:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 121:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Configures LED GPIO.
+ 122:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led Specifies the Led to be configured.
+ 123:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 124:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ 125:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 126:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 127:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 128:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 129:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_Init(Led_TypeDef Led)
+ 130:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 131:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 132:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 133:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 134:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 135:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 136:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 137:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 138:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 139:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 140:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Enable the GPIO LED Clock */
+ 141:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(Led == LED1)
+ 142:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       LED1_GPIO_CLK_ENABLE();
+ 144:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ARM GAS  /tmp/ccJAZzc1.s 			page 4
+
+
+ 145:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else if(Led == LED2)
+ 146:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       LED2_GPIO_CLK_ENABLE();
+ 148:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 149:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else
+ 150:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       LED3_GPIO_CLK_ENABLE();
+ 152:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 153:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Configure the GPIO_LED pin */
+ 154:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Pin   = LED_PIN[Led];
+ 155:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode  = GPIO_MODE_OUTPUT_PP;
+ 156:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Pull  = GPIO_NOPULL;
+ 157:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 158:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 159:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_Init(LED_PORT[Led], &gpio_init_structure);
+ 160:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_RESET);
+ 161:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 162:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 163:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 164:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 165:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 166:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 167:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  DeInit LEDs.
+ 168:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led LED to be de-init.
+ 169:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of the following values:
+ 170:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ 171:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 172:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 173:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @note Led DeInit does not disable the GPIO clock nor disable the Mfx
+ 174:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 175:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 176:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_DeInit(Led_TypeDef Led)
+ 177:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 178:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 179:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 180:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 181:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 182:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 183:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 184:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 185:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 186:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 187:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Turn off LED */
+ 188:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_RESET);
+ 189:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* DeInit the GPIO_LED pin */
+ 190:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Pin = LED_PIN[Led];
+ 191:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_DeInit(LED_PORT[Led], gpio_init_structure.Pin);
+ 192:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 193:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 194:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 195:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 196:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 197:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 198:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Turns selected LED On.
+ 199:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led Specifies the Led to be set on.
+ 200:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 201:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ARM GAS  /tmp/ccJAZzc1.s 			page 5
+
+
+ 202:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 203:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 204:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 205:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 206:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_On(Led_TypeDef Led)
+ 207:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 208:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 209:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 210:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 211:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 212:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 213:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 214:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 215:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 216:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_SET);
+ 217:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 218:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 219:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 220:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 221:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 222:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 223:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Turns selected LED Off.
+ 224:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led: Specifies the Led to be set off.
+ 225:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 226:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ 227:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 228:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 229:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 230:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 231:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_Off(Led_TypeDef Led)
+ 232:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 233:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 234:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 235:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 236:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 237:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 238:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 239:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 240:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 241:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_RESET);
+ 242:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 243:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 244:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 245:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 246:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 247:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 248:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Toggles the selected LED.
+ 249:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led Specifies the Led to be toggled.
+ 250:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 251:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ 252:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 253:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 254:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 255:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 256:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_Toggle(Led_TypeDef Led)
+ 257:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 258:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ARM GAS  /tmp/ccJAZzc1.s 			page 6
+
+
+ 259:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 260:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 261:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 262:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 263:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 264:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 265:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 266:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_TogglePin(LED_PORT[Led], LED_PIN[Led]);
+ 267:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 268:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 269:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 270:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 271:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 272:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 273:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Get the state of the selected LED.
+ 274:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Led LED to get its state
+ 275:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *   This parameter can be one of following parameters:
+ 276:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED1
+ 277:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED2
+ 278:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *     @arg  LED3
+ 279:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval LED status
+ 280:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 281:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_LED_GetState (Led_TypeDef Led)
+ 282:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 283:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret;
+ 284:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 285:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if((Led != LED1) && (Led != LED2) && (Led != LED3))
+ 286:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 287:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 288:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 289:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 290:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 291:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = (int32_t)HAL_GPIO_ReadPin (LED_PORT [Led], LED_PIN [Led]);
+ 292:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 293:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 294:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 295:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 296:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 297:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 298:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Configures button GPIO and EXTI Line.
+ 299:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Button Button to be configured
+ 300:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be one of the following values:
+ 301:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            @arg  BUTTON_USER: Wakeup Push Button
+ 302:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  ButtonMode Button mode
+ 303:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be one of the following values:
+ 304:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            @arg  BUTTON_MODE_GPIO: Button will be used as simple IO
+ 305:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            @arg  BUTTON_MODE_EXTI: Button will be connected to EXTI line
+ 306:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *                                    with interrupt generation capability
+ 307:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 308:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_PB_Init(Button_TypeDef Button, ButtonMode_TypeDef ButtonMode)
+ 309:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 310:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 311:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static BSP_EXTI_LineCallback ButtonCallback[BUTTONn] = {BUTTON_USER_EXTI_Callback};
+ 312:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static uint32_t  BSP_BUTTON_PRIO [BUTTONn] = {BSP_BUTTON_USER_IT_PRIORITY};
+ 313:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static const uint32_t BUTTON_EXTI_LINE[BUTTONn] = {BUTTON_USER_EXTI_LINE};
+ 314:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 315:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Enable the BUTTON clock */
+ARM GAS  /tmp/ccJAZzc1.s 			page 7
+
+
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   BUTTON_USER_GPIO_CLK_ENABLE();
+ 317:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 318:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin = BUTTON_PIN [Button];
+ 319:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pull = GPIO_PULLDOWN;
+ 320:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Speed = GPIO_SPEED_FREQ_HIGH;
+ 321:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 322:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(ButtonMode == BUTTON_MODE_GPIO)
+ 323:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 324:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Configure Button pin as input */
+ 325:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode = GPIO_MODE_INPUT;
+ 326:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT [Button], &gpio_init_structure);
+ 327:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 328:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else /* (ButtonMode == BUTTON_MODE_EXTI) */
+ 329:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 330:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Configure Button pin as input with External interrupt */
+ 331:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode = GPIO_MODE_IT_RISING;
+ 332:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 333:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT[Button], &gpio_init_structure);
+ 334:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 335:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     (void)HAL_EXTI_GetHandle(&hpb_exti[Button], BUTTON_EXTI_LINE[Button]);
+ 336:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     (void)HAL_EXTI_RegisterCallback(&hpb_exti[Button],  HAL_EXTI_COMMON_CB_ID, ButtonCallback[Butto
+ 337:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 338:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Enable and set Button EXTI Interrupt to the lowest priority */
+ 339:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_NVIC_SetPriority((BUTTON_IRQn[Button]), BSP_BUTTON_PRIO[Button], 0x00);
+ 340:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_NVIC_EnableIRQ((BUTTON_IRQn[Button]));
+ 341:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 342:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 343:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return BSP_ERROR_NONE;
+ 344:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 345:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 346:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 347:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Push Button DeInit.
+ 348:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Button Button to be configured
+ 349:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be one of the following values:
+ 350:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            @arg  BUTTON_USER: Wakeup Push Button
+ 351:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @note PB DeInit does not disable the GPIO clock
+ 352:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 353:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_PB_DeInit(Button_TypeDef Button)
+ 354:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 355:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 356:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 357:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin = BUTTON_PIN[Button];
+ 358:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 359:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 360:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 361:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return BSP_ERROR_NONE;
+ 362:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 363:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 364:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 365:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Returns the selected button state.
+ 366:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Button Button to be checked
+ 367:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be one of the following values:
+ 368:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *            @arg  BUTTON_USER: Wakeup Push Button
+ 369:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval The Button GPIO pin value (GPIO_PIN_RESET = button pressed)
+ 370:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 371:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_PB_GetState(Button_TypeDef Button)
+ 372:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ARM GAS  /tmp/ccJAZzc1.s 			page 8
+
+
+ 373:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return (int32_t)HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 374:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 375:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 376:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 377:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  BSP Button IRQ handler
+ 378:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Button Can only be BUTTON_USER
+ 379:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval None
+ 380:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 381:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** void BSP_PB_IRQHandler(Button_TypeDef Button)
+ 382:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 383:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_EXTI_IRQHandler(&hpb_exti[Button]);
+ 384:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 385:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 386:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 387:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  BSP Push Button callback
+ 388:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  Button Specifies the pin connected EXTI line
+ 389:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval None
+ 390:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 391:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** __weak void BSP_PB_Callback(Button_TypeDef Button)
+ 392:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 393:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Prevent unused argument(s) compilation warning */
+ 394:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   UNUSED(Button);
+ 395:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 396:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* This function should be implemented by the user application.
+ 397:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****      It is called into this driver when an event on Button is triggered. */
+ 398:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 399:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 400:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_BSP_COM_FEATURE > 0)
+ 401:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 402:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Configures COM port.
+ 403:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM COM port to be configured.
+ 404:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be COM1
+ 405:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM_Init Pointer to a UART_HandleTypeDef structure that contains the
+ 406:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *                  configuration information for the specified USART peripheral.
+ 407:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP error code
+ 408:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 409:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_COM_Init(COM_TypeDef COM, COM_InitTypeDef *COM_Init)
+ 410:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 411:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 412:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 413:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM >= COMn)
+ 414:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 415:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 416:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 417:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 418:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 419:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_HAL_UART_REGISTER_CALLBACKS == 0)
+ 420:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Init the UART Msp */
+ 421:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     COM1_MspInit(&hcom_uart[COM]);
+ 422:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #else
+ 423:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(IsComMspCbValid[COM] == 0U)
+ 424:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 425:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       if(BSP_COM_RegisterDefaultMspCallbacks(COM) != BSP_ERROR_NONE)
+ 426:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       {
+ 427:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****         return BSP_ERROR_MSP_FAILURE;
+ 428:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       }
+ 429:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ARM GAS  /tmp/ccJAZzc1.s 			page 9
+
+
+ 430:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif
+ 431:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 432:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(MX_USART3_Init(&hcom_uart[COM], COM_Init) != HAL_OK)
+ 433:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 434:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 435:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 436:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 437:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 438:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 439:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 440:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 441:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 442:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  DeInit COM port.
+ 443:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM COM port to be configured.
+ 444:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be COM1
+ 445:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 446:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 447:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_COM_DeInit(COM_TypeDef COM)
+ 448:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 449:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 450:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 451:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM >= COMn)
+ 452:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 453:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 454:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 455:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 456:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 457:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* USART configuration */
+ 458:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     hcom_uart[COM].Instance = COM_USART[COM];
+ 459:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 460:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_HAL_UART_REGISTER_CALLBACKS == 0)
+ 461:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     COM1_MspDeInit(&hcom_uart[COM]);
+ 462:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* (USE_HAL_UART_REGISTER_CALLBACKS == 0) */
+ 463:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 464:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(HAL_UART_DeInit(&hcom_uart[COM]) != HAL_OK)
+ 465:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 466:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 467:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 468:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 469:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 470:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 471:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 472:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 473:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 474:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Configures COM port.
+ 475:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  huart USART handle
+ 476:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM_Init Pointer to a UART_HandleTypeDef structure that contains the
+ 477:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *                  configuration information for the specified USART peripheral.
+ 478:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval HAL error code
+ 479:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 480:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** __weak HAL_StatusTypeDef MX_USART3_Init(UART_HandleTypeDef *huart, MX_UART_InitTypeDef *COM_Init)
+ 481:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 482:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* USART configuration */
+ 483:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Instance          = COM_USART[COM1];
+ 484:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.BaudRate     = COM_Init->BaudRate;
+ 485:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Mode         = UART_MODE_TX_RX;
+ 486:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Parity       = (uint32_t)COM_Init->Parity;
+ARM GAS  /tmp/ccJAZzc1.s 			page 10
+
+
+ 487:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.WordLength   = (uint32_t)COM_Init->WordLength;
+ 488:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.StopBits     = (uint32_t)COM_Init->StopBits;
+ 489:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.HwFlowCtl    = (uint32_t)COM_Init->HwFlowCtl;
+ 490:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.OverSampling = UART_OVERSAMPLING_8;
+ 491:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 492:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  return HAL_UART_Init(huart);
+ 493:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 494:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 495:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_HAL_UART_REGISTER_CALLBACKS == 1)
+ 496:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 497:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief Register Default COM Msp Callbacks
+ 498:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM COM port to be configured.
+ 499:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be COM1
+ 500:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 501:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 502:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_COM_RegisterDefaultMspCallbacks(COM_TypeDef COM)
+ 503:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 504:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 505:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 506:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM >= COMn)
+ 507:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 508:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 509:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 510:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 511:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 512:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     __HAL_UART_RESET_HANDLE_STATE(&hcom_uart[COM]);
+ 513:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 514:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Register default MspInit/MspDeInit Callback */
+ 515:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(HAL_UART_RegisterCallback(&hcom_uart[COM], HAL_UART_MSPINIT_CB_ID, COM1_MspInit) != HAL_OK)
+ 516:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 517:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 518:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 519:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else if(HAL_UART_RegisterCallback(&hcom_uart[COM], HAL_UART_MSPDEINIT_CB_ID, COM1_MspDeInit) !=
+ 520:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 521:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 522:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 523:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else
+ 524:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 525:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       IsComMspCbValid[COM] = 1U;
+ 526:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 527:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 528:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 529:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* BSP status */
+ 530:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 531:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 532:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 533:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 534:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief Register COM Msp Callback registering
+ 535:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM COM port to be configured.
+ 536:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be COM1
+ 537:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param Callbacks     pointer to COM1 MspInit/MspDeInit callback functions
+ 538:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 539:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 540:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_COM_RegisterMspCallbacks(COM_TypeDef COM , BSP_COM_Cb_t *Callback)
+ 541:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 542:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 543:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ARM GAS  /tmp/ccJAZzc1.s 			page 11
+
+
+ 544:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM >= COMn)
+ 545:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 546:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     ret = BSP_ERROR_WRONG_PARAM;
+ 547:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 548:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   else
+ 549:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 550:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     __HAL_UART_RESET_HANDLE_STATE(&hcom_uart[COM]);
+ 551:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 552:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* Register MspInit/MspDeInit Callbacks */
+ 553:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     if(HAL_UART_RegisterCallback(&hcom_uart[COM], HAL_UART_MSPINIT_CB_ID, Callback->pMspInitCb) != 
+ 554:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 555:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 556:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 557:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else if(HAL_UART_RegisterCallback(&hcom_uart[COM], HAL_UART_MSPDEINIT_CB_ID, Callback->pMspDeIn
+ 558:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 559:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       ret = BSP_ERROR_PERIPH_FAILURE;
+ 560:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 561:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     else
+ 562:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 563:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****       IsComMspCbValid[COM] = 1U;
+ 564:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 565:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 566:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* BSP status */
+ 567:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ret;
+ 568:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 569:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* USE_HAL_UART_REGISTER_CALLBACKS */
+ 570:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 571:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_COM_LOG > 0)
+ 572:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 573:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Select the active COM port.
+ 574:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  COM COM port to be activated.
+ 575:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   *          This parameter can be COM1
+ 576:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 577:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 578:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** int32_t BSP_COM_SelectLogPort(COM_TypeDef COM)
+ 579:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 580:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM_ActiveLogPort != COM)
+ 581:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 582:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     COM_ActiveLogPort = COM;
+ 583:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 584:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return BSP_ERROR_NONE;
+ 585:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 586:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 587:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 588:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Redirect console output to COM
+ 589:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 590:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  #ifdef __GNUC__
+ 591:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  int __io_putchar (int ch)
+ 592:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  #else
+ 593:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  int fputc (int ch, FILE *f)
+ 594:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  #endif /* __GNUC__ */
+ 595:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 596:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_UART_Transmit (&hcom_uart [COM_ActiveLogPort], (uint8_t *) &ch, 1, COM_POLL_TIMEOUT);
+ 597:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ch;
+ 598:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 599:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* USE_COM_LOG */
+ 600:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* USE_BSP_COM_FEATURE */
+ARM GAS  /tmp/ccJAZzc1.s 			page 12
+
+
+ 601:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 602:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 603:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @}
+ 604:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 605:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 606:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /** @defgroup STM32H7XX_NUCLEO_LOW_LEVEL_Private_Functions LOW LEVEL Private functions
+ 607:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @{
+ 608:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 609:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 610:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Key EXTI line detection callbacks.
+ 611:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 612:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 613:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void BUTTON_USER_EXTI_Callback(void)
+ 614:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 615:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   BSP_PB_Callback(BUTTON_USER);
+ 616:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 617:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 618:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #if (USE_BSP_COM_FEATURE > 0)
+ 619:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 620:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Initializes UART MSP.
+ 621:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  huart UART handle
+ 622:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 623:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 624:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void COM1_MspInit(UART_HandleTypeDef *huart)
+ 625:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+  29              		.loc 1 625 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 32
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 625 1 is_stmt 0 view .LVU1
+  34 0000 70B5     		push	{r4, r5, r6, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 16
+  37              		.cfi_offset 4, -16
+  38              		.cfi_offset 5, -12
+  39              		.cfi_offset 6, -8
+  40              		.cfi_offset 14, -4
+  41 0002 88B0     		sub	sp, sp, #32
+  42              	.LCFI1:
+  43              		.cfi_def_cfa_offset 48
+ 626:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+  44              		.loc 1 626 3 is_stmt 1 view .LVU2
+ 627:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 628:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Prevent unused argument(s) compilation warning */
+ 629:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   UNUSED(huart);
+  45              		.loc 1 629 3 view .LVU3
+ 630:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 631:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Enable GPIO clock */
+ 632:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   COM1_TX_GPIO_CLK_ENABLE();
+  46              		.loc 1 632 3 view .LVU4
+  47              	.LBB2:
+  48              		.loc 1 632 3 view .LVU5
+  49              		.loc 1 632 3 view .LVU6
+  50 0004 1F4B     		ldr	r3, .L3
+  51 0006 D3F8E020 		ldr	r2, [r3, #224]
+  52 000a 42F00802 		orr	r2, r2, #8
+  53 000e C3F8E020 		str	r2, [r3, #224]
+ARM GAS  /tmp/ccJAZzc1.s 			page 13
+
+
+  54              		.loc 1 632 3 view .LVU7
+  55 0012 D3F8E020 		ldr	r2, [r3, #224]
+  56 0016 02F00802 		and	r2, r2, #8
+  57 001a 0092     		str	r2, [sp]
+  58              		.loc 1 632 3 view .LVU8
+  59 001c 009A     		ldr	r2, [sp]
+  60              	.LBE2:
+  61              		.loc 1 632 3 view .LVU9
+ 633:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   COM1_RX_GPIO_CLK_ENABLE();
+  62              		.loc 1 633 3 view .LVU10
+  63              	.LBB3:
+  64              		.loc 1 633 3 view .LVU11
+  65              		.loc 1 633 3 view .LVU12
+  66 001e D3F8E020 		ldr	r2, [r3, #224]
+  67 0022 42F00802 		orr	r2, r2, #8
+  68 0026 C3F8E020 		str	r2, [r3, #224]
+  69              		.loc 1 633 3 view .LVU13
+  70 002a D3F8E020 		ldr	r2, [r3, #224]
+  71 002e 02F00802 		and	r2, r2, #8
+  72 0032 0192     		str	r2, [sp, #4]
+  73              		.loc 1 633 3 view .LVU14
+  74 0034 019A     		ldr	r2, [sp, #4]
+  75              	.LBE3:
+  76              		.loc 1 633 3 view .LVU15
+ 634:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 635:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Enable USART clock */
+ 636:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   COM1_CLK_ENABLE();
+  77              		.loc 1 636 3 view .LVU16
+  78              	.LBB4:
+  79              		.loc 1 636 3 view .LVU17
+  80              		.loc 1 636 3 view .LVU18
+  81 0036 D3F8E820 		ldr	r2, [r3, #232]
+  82 003a 42F48022 		orr	r2, r2, #262144
+  83 003e C3F8E820 		str	r2, [r3, #232]
+  84              		.loc 1 636 3 view .LVU19
+  85 0042 D3F8E830 		ldr	r3, [r3, #232]
+  86 0046 03F48023 		and	r3, r3, #262144
+  87 004a 0293     		str	r3, [sp, #8]
+  88              		.loc 1 636 3 view .LVU20
+  89 004c 029B     		ldr	r3, [sp, #8]
+  90              	.LBE4:
+  91              		.loc 1 636 3 view .LVU21
+ 637:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 638:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Configure USART Tx as alternate function */
+ 639:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin = COM1_TX_PIN;
+  92              		.loc 1 639 3 view .LVU22
+  93              		.loc 1 639 27 is_stmt 0 view .LVU23
+  94 004e 4FF48073 		mov	r3, #256
+  95 0052 0393     		str	r3, [sp, #12]
+ 640:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Mode = GPIO_MODE_AF_PP;
+  96              		.loc 1 640 3 is_stmt 1 view .LVU24
+  97              		.loc 1 640 28 is_stmt 0 view .LVU25
+  98 0054 0224     		movs	r4, #2
+  99 0056 0494     		str	r4, [sp, #16]
+ 641:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Speed = GPIO_SPEED_FREQ_HIGH;
+ 100              		.loc 1 641 3 is_stmt 1 view .LVU26
+ 101              		.loc 1 641 29 is_stmt 0 view .LVU27
+ARM GAS  /tmp/ccJAZzc1.s 			page 14
+
+
+ 102 0058 0694     		str	r4, [sp, #24]
+ 642:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pull = GPIO_PULLUP;
+ 103              		.loc 1 642 3 is_stmt 1 view .LVU28
+ 104              		.loc 1 642 28 is_stmt 0 view .LVU29
+ 105 005a 0123     		movs	r3, #1
+ 106 005c 0593     		str	r3, [sp, #20]
+ 643:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Alternate = COM1_TX_AF;
+ 107              		.loc 1 643 3 is_stmt 1 view .LVU30
+ 108              		.loc 1 643 33 is_stmt 0 view .LVU31
+ 109 005e 0726     		movs	r6, #7
+ 110 0060 0796     		str	r6, [sp, #28]
+ 644:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_Init(COM1_TX_GPIO_PORT, &gpio_init_structure);
+ 111              		.loc 1 644 3 is_stmt 1 view .LVU32
+ 112 0062 094D     		ldr	r5, .L3+4
+ 113 0064 03A9     		add	r1, sp, #12
+ 114 0066 2846     		mov	r0, r5
+ 115              	.LVL1:
+ 116              		.loc 1 644 3 is_stmt 0 view .LVU33
+ 117 0068 FFF7FEFF 		bl	HAL_GPIO_Init
+ 118              	.LVL2:
+ 645:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 646:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Configure USART Rx as alternate function */
+ 647:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin = COM1_RX_PIN;
+ 119              		.loc 1 647 3 is_stmt 1 view .LVU34
+ 120              		.loc 1 647 27 is_stmt 0 view .LVU35
+ 121 006c 4FF40073 		mov	r3, #512
+ 122 0070 0393     		str	r3, [sp, #12]
+ 648:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Mode = GPIO_MODE_AF_PP;
+ 123              		.loc 1 648 3 is_stmt 1 view .LVU36
+ 124              		.loc 1 648 28 is_stmt 0 view .LVU37
+ 125 0072 0494     		str	r4, [sp, #16]
+ 649:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Alternate = COM1_RX_AF;
+ 126              		.loc 1 649 3 is_stmt 1 view .LVU38
+ 127              		.loc 1 649 33 is_stmt 0 view .LVU39
+ 128 0074 0796     		str	r6, [sp, #28]
+ 650:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_Init(COM1_RX_GPIO_PORT, &gpio_init_structure);
+ 129              		.loc 1 650 3 is_stmt 1 view .LVU40
+ 130 0076 03A9     		add	r1, sp, #12
+ 131 0078 2846     		mov	r0, r5
+ 132 007a FFF7FEFF 		bl	HAL_GPIO_Init
+ 133              	.LVL3:
+ 651:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 134              		.loc 1 651 1 is_stmt 0 view .LVU41
+ 135 007e 08B0     		add	sp, sp, #32
+ 136              	.LCFI2:
+ 137              		.cfi_def_cfa_offset 16
+ 138              		@ sp needed
+ 139 0080 70BD     		pop	{r4, r5, r6, pc}
+ 140              	.L4:
+ 141 0082 00BF     		.align	2
+ 142              	.L3:
+ 143 0084 00440258 		.word	1476543488
+ 144 0088 000C0258 		.word	1476529152
+ 145              		.cfi_endproc
+ 146              	.LFE150:
+ 148              		.section	.text.COM1_MspDeInit,"ax",%progbits
+ 149              		.align	1
+ARM GAS  /tmp/ccJAZzc1.s 			page 15
+
+
+ 150              		.syntax unified
+ 151              		.thumb
+ 152              		.thumb_func
+ 153              		.fpu fpv4-sp-d16
+ 155              	COM1_MspDeInit:
+ 156              	.LVL4:
+ 157              	.LFB151:
+ 652:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 653:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** /**
+ 654:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @brief  Initialize USART3 Msp part
+ 655:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @param  huart UART handle
+ 656:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   * @retval BSP status
+ 657:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   */
+ 658:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** static void COM1_MspDeInit(UART_HandleTypeDef *huart)
+ 659:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** {
+ 158              		.loc 1 659 1 is_stmt 1 view -0
+ 159              		.cfi_startproc
+ 160              		@ args = 0, pretend = 0, frame = 24
+ 161              		@ frame_needed = 0, uses_anonymous_args = 0
+ 162              		.loc 1 659 1 is_stmt 0 view .LVU43
+ 163 0000 10B5     		push	{r4, lr}
+ 164              	.LCFI3:
+ 165              		.cfi_def_cfa_offset 8
+ 166              		.cfi_offset 4, -8
+ 167              		.cfi_offset 14, -4
+ 168 0002 86B0     		sub	sp, sp, #24
+ 169              	.LCFI4:
+ 170              		.cfi_def_cfa_offset 32
+ 660:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef          gpio_init_structure;
+ 171              		.loc 1 660 3 is_stmt 1 view .LVU44
+ 661:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 662:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Prevent unused argument(s) compilation warning */
+ 663:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   UNUSED(huart);
+ 172              		.loc 1 663 3 view .LVU45
+ 664:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 665:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* COM GPIO pin configuration */
+ 666:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin  = COM1_TX_PIN;
+ 173              		.loc 1 666 3 view .LVU46
+ 174              		.loc 1 666 28 is_stmt 0 view .LVU47
+ 175 0004 4FF48071 		mov	r1, #256
+ 176 0008 0191     		str	r1, [sp, #4]
+ 667:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_DeInit(COM1_TX_GPIO_PORT, gpio_init_structure.Pin);
+ 177              		.loc 1 667 3 is_stmt 1 view .LVU48
+ 178 000a 094C     		ldr	r4, .L7
+ 179 000c 2046     		mov	r0, r4
+ 180              	.LVL5:
+ 181              		.loc 1 667 3 is_stmt 0 view .LVU49
+ 182 000e FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 183              	.LVL6:
+ 668:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 669:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pin  = COM1_RX_PIN;
+ 184              		.loc 1 669 3 is_stmt 1 view .LVU50
+ 185              		.loc 1 669 28 is_stmt 0 view .LVU51
+ 186 0012 4FF40071 		mov	r1, #512
+ 187 0016 0191     		str	r1, [sp, #4]
+ 670:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_DeInit(COM1_RX_GPIO_PORT, gpio_init_structure.Pin);
+ 188              		.loc 1 670 3 is_stmt 1 view .LVU52
+ARM GAS  /tmp/ccJAZzc1.s 			page 16
+
+
+ 189 0018 2046     		mov	r0, r4
+ 190 001a FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 191              	.LVL7:
+ 671:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 672:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Disable USART clock */
+ 673:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   COM1_CLK_DISABLE();
+ 192              		.loc 1 673 3 view .LVU53
+ 193 001e 054A     		ldr	r2, .L7+4
+ 194 0020 D2F8E830 		ldr	r3, [r2, #232]
+ 195 0024 23F48023 		bic	r3, r3, #262144
+ 196 0028 C2F8E830 		str	r3, [r2, #232]
+ 674:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 197              		.loc 1 674 1 is_stmt 0 view .LVU54
+ 198 002c 06B0     		add	sp, sp, #24
+ 199              	.LCFI5:
+ 200              		.cfi_def_cfa_offset 8
+ 201              		@ sp needed
+ 202 002e 10BD     		pop	{r4, pc}
+ 203              	.L8:
+ 204              		.align	2
+ 205              	.L7:
+ 206 0030 000C0258 		.word	1476529152
+ 207 0034 00440258 		.word	1476543488
+ 208              		.cfi_endproc
+ 209              	.LFE151:
+ 211              		.section	.text.BSP_GetVersion,"ax",%progbits
+ 212              		.align	1
+ 213              		.global	BSP_GetVersion
+ 214              		.syntax unified
+ 215              		.thumb
+ 216              		.thumb_func
+ 217              		.fpu fpv4-sp-d16
+ 219              	BSP_GetVersion:
+ 220              	.LFB132:
+ 116:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return (int32_t)STM32H7XX_NUCLEO_BSP_VERSION;
+ 221              		.loc 1 116 1 is_stmt 1 view -0
+ 222              		.cfi_startproc
+ 223              		@ args = 0, pretend = 0, frame = 0
+ 224              		@ frame_needed = 0, uses_anonymous_args = 0
+ 225              		@ link register save eliminated.
+ 117:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 226              		.loc 1 117 3 view .LVU56
+ 118:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 227              		.loc 1 118 1 is_stmt 0 view .LVU57
+ 228 0000 0048     		ldr	r0, .L10
+ 229 0002 7047     		bx	lr
+ 230              	.L11:
+ 231              		.align	2
+ 232              	.L10:
+ 233 0004 00030301 		.word	16974592
+ 234              		.cfi_endproc
+ 235              	.LFE132:
+ 237              		.section	.text.BSP_LED_Init,"ax",%progbits
+ 238              		.align	1
+ 239              		.global	BSP_LED_Init
+ 240              		.syntax unified
+ 241              		.thumb
+ARM GAS  /tmp/ccJAZzc1.s 			page 17
+
+
+ 242              		.thumb_func
+ 243              		.fpu fpv4-sp-d16
+ 245              	BSP_LED_Init:
+ 246              	.LVL8:
+ 247              	.LFB133:
+ 130:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 248              		.loc 1 130 1 is_stmt 1 view -0
+ 249              		.cfi_startproc
+ 250              		@ args = 0, pretend = 0, frame = 32
+ 251              		@ frame_needed = 0, uses_anonymous_args = 0
+ 131:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 252              		.loc 1 131 3 view .LVU59
+ 132:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 253              		.loc 1 132 3 view .LVU60
+ 134:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 254              		.loc 1 134 3 view .LVU61
+ 134:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 255              		.loc 1 134 5 is_stmt 0 view .LVU62
+ 256 0000 0228     		cmp	r0, #2
+ 257 0002 46D8     		bhi	.L17
+ 130:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 258              		.loc 1 130 1 view .LVU63
+ 259 0004 70B5     		push	{r4, r5, r6, lr}
+ 260              	.LCFI6:
+ 261              		.cfi_def_cfa_offset 16
+ 262              		.cfi_offset 4, -16
+ 263              		.cfi_offset 5, -12
+ 264              		.cfi_offset 6, -8
+ 265              		.cfi_offset 14, -4
+ 266 0006 88B0     		sub	sp, sp, #32
+ 267              	.LCFI7:
+ 268              		.cfi_def_cfa_offset 48
+ 141:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 269              		.loc 1 141 5 is_stmt 1 view .LVU64
+ 141:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 270              		.loc 1 141 7 is_stmt 0 view .LVU65
+ 271 0008 28BB     		cbnz	r0, .L14
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 272              		.loc 1 143 7 is_stmt 1 view .LVU66
+ 273              	.LBB5:
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 274              		.loc 1 143 7 view .LVU67
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 275              		.loc 1 143 7 view .LVU68
+ 276 000a 234B     		ldr	r3, .L23
+ 277 000c D3F8E020 		ldr	r2, [r3, #224]
+ 278 0010 42F00202 		orr	r2, r2, #2
+ 279 0014 C3F8E020 		str	r2, [r3, #224]
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 280              		.loc 1 143 7 view .LVU69
+ 281 0018 D3F8E030 		ldr	r3, [r3, #224]
+ 282 001c 03F00203 		and	r3, r3, #2
+ 283 0020 0093     		str	r3, [sp]
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 284              		.loc 1 143 7 view .LVU70
+ 285 0022 009B     		ldr	r3, [sp]
+ 286              	.LBE5:
+ARM GAS  /tmp/ccJAZzc1.s 			page 18
+
+
+ 143:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 287              		.loc 1 143 7 view .LVU71
+ 288              	.L15:
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 289              		.loc 1 151 7 discriminator 1 view .LVU72
+ 154:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode  = GPIO_MODE_OUTPUT_PP;
+ 290              		.loc 1 154 5 discriminator 1 view .LVU73
+ 154:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode  = GPIO_MODE_OUTPUT_PP;
+ 291              		.loc 1 154 40 is_stmt 0 discriminator 1 view .LVU74
+ 292 0024 1D4B     		ldr	r3, .L23+4
+ 293 0026 33F81060 		ldrh	r6, [r3, r0, lsl #1]
+ 154:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Mode  = GPIO_MODE_OUTPUT_PP;
+ 294              		.loc 1 154 31 discriminator 1 view .LVU75
+ 295 002a 0396     		str	r6, [sp, #12]
+ 155:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Pull  = GPIO_NOPULL;
+ 296              		.loc 1 155 5 is_stmt 1 discriminator 1 view .LVU76
+ 155:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Pull  = GPIO_NOPULL;
+ 297              		.loc 1 155 31 is_stmt 0 discriminator 1 view .LVU77
+ 298 002c 0123     		movs	r3, #1
+ 299 002e 0493     		str	r3, [sp, #16]
+ 156:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 300              		.loc 1 156 5 is_stmt 1 discriminator 1 view .LVU78
+ 156:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     gpio_init_structure.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+ 301              		.loc 1 156 31 is_stmt 0 discriminator 1 view .LVU79
+ 302 0030 0024     		movs	r4, #0
+ 303 0032 0594     		str	r4, [sp, #20]
+ 157:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 304              		.loc 1 157 5 is_stmt 1 discriminator 1 view .LVU80
+ 157:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 305              		.loc 1 157 31 is_stmt 0 discriminator 1 view .LVU81
+ 306 0034 0323     		movs	r3, #3
+ 307 0036 0693     		str	r3, [sp, #24]
+ 159:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_RESET);
+ 308              		.loc 1 159 5 is_stmt 1 discriminator 1 view .LVU82
+ 309 0038 194B     		ldr	r3, .L23+8
+ 310 003a 53F82050 		ldr	r5, [r3, r0, lsl #2]
+ 311 003e 03A9     		add	r1, sp, #12
+ 312 0040 2846     		mov	r0, r5
+ 313              	.LVL9:
+ 159:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_WritePin(LED_PORT[Led], LED_PIN[Led], GPIO_PIN_RESET);
+ 314              		.loc 1 159 5 is_stmt 0 discriminator 1 view .LVU83
+ 315 0042 FFF7FEFF 		bl	HAL_GPIO_Init
+ 316              	.LVL10:
+ 160:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 317              		.loc 1 160 5 is_stmt 1 discriminator 1 view .LVU84
+ 318 0046 2246     		mov	r2, r4
+ 319 0048 3146     		mov	r1, r6
+ 320 004a 2846     		mov	r0, r5
+ 321 004c FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 322              	.LVL11:
+ 131:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 323              		.loc 1 131 11 is_stmt 0 discriminator 1 view .LVU85
+ 324 0050 2046     		mov	r0, r4
+ 164:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 325              		.loc 1 164 1 discriminator 1 view .LVU86
+ 326 0052 08B0     		add	sp, sp, #32
+ 327              	.LCFI8:
+ARM GAS  /tmp/ccJAZzc1.s 			page 19
+
+
+ 328              		.cfi_remember_state
+ 329              		.cfi_def_cfa_offset 16
+ 330              		@ sp needed
+ 331 0054 70BD     		pop	{r4, r5, r6, pc}
+ 332              	.LVL12:
+ 333              	.L14:
+ 334              	.LCFI9:
+ 335              		.cfi_restore_state
+ 145:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 336              		.loc 1 145 10 is_stmt 1 view .LVU87
+ 145:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 337              		.loc 1 145 12 is_stmt 0 view .LVU88
+ 338 0056 0128     		cmp	r0, #1
+ 339 0058 0DD0     		beq	.L22
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 340              		.loc 1 151 7 is_stmt 1 view .LVU89
+ 341              	.LBB6:
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 342              		.loc 1 151 7 view .LVU90
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 343              		.loc 1 151 7 view .LVU91
+ 344 005a 0F4B     		ldr	r3, .L23
+ 345 005c D3F8E020 		ldr	r2, [r3, #224]
+ 346 0060 42F00202 		orr	r2, r2, #2
+ 347 0064 C3F8E020 		str	r2, [r3, #224]
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 348              		.loc 1 151 7 view .LVU92
+ 349 0068 D3F8E030 		ldr	r3, [r3, #224]
+ 350 006c 03F00203 		and	r3, r3, #2
+ 351 0070 0293     		str	r3, [sp, #8]
+ 151:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 352              		.loc 1 151 7 view .LVU93
+ 353 0072 029B     		ldr	r3, [sp, #8]
+ 354 0074 D6E7     		b	.L15
+ 355              	.L22:
+ 356              	.LBE6:
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 357              		.loc 1 147 7 view .LVU94
+ 358              	.LBB7:
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 359              		.loc 1 147 7 view .LVU95
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 360              		.loc 1 147 7 view .LVU96
+ 361 0076 084B     		ldr	r3, .L23
+ 362 0078 D3F8E020 		ldr	r2, [r3, #224]
+ 363 007c 42F01002 		orr	r2, r2, #16
+ 364 0080 C3F8E020 		str	r2, [r3, #224]
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 365              		.loc 1 147 7 view .LVU97
+ 366 0084 D3F8E030 		ldr	r3, [r3, #224]
+ 367 0088 03F01003 		and	r3, r3, #16
+ 368 008c 0193     		str	r3, [sp, #4]
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 369              		.loc 1 147 7 view .LVU98
+ 370 008e 019B     		ldr	r3, [sp, #4]
+ 371              	.LBE7:
+ 147:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ARM GAS  /tmp/ccJAZzc1.s 			page 20
+
+
+ 372              		.loc 1 147 7 view .LVU99
+ 373 0090 C8E7     		b	.L15
+ 374              	.L17:
+ 375              	.LCFI10:
+ 376              		.cfi_def_cfa_offset 0
+ 377              		.cfi_restore 4
+ 378              		.cfi_restore 5
+ 379              		.cfi_restore 6
+ 380              		.cfi_restore 14
+ 136:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 381              		.loc 1 136 9 is_stmt 0 view .LVU100
+ 382 0092 6FF00100 		mvn	r0, #1
+ 383              	.LVL13:
+ 163:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 384              		.loc 1 163 3 is_stmt 1 view .LVU101
+ 164:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 385              		.loc 1 164 1 is_stmt 0 view .LVU102
+ 386 0096 7047     		bx	lr
+ 387              	.L24:
+ 388              		.align	2
+ 389              	.L23:
+ 390 0098 00440258 		.word	1476543488
+ 391 009c 00000000 		.word	.LANCHOR0
+ 392 00a0 00000000 		.word	.LANCHOR1
+ 393              		.cfi_endproc
+ 394              	.LFE133:
+ 396              		.section	.text.BSP_LED_DeInit,"ax",%progbits
+ 397              		.align	1
+ 398              		.global	BSP_LED_DeInit
+ 399              		.syntax unified
+ 400              		.thumb
+ 401              		.thumb_func
+ 402              		.fpu fpv4-sp-d16
+ 404              	BSP_LED_DeInit:
+ 405              	.LVL14:
+ 406              	.LFB134:
+ 177:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 407              		.loc 1 177 1 is_stmt 1 view -0
+ 408              		.cfi_startproc
+ 409              		@ args = 0, pretend = 0, frame = 24
+ 410              		@ frame_needed = 0, uses_anonymous_args = 0
+ 178:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 411              		.loc 1 178 3 view .LVU104
+ 179:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 412              		.loc 1 179 3 view .LVU105
+ 181:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 413              		.loc 1 181 3 view .LVU106
+ 181:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 414              		.loc 1 181 5 is_stmt 0 view .LVU107
+ 415 0000 0228     		cmp	r0, #2
+ 416 0002 14D8     		bhi	.L27
+ 177:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 417              		.loc 1 177 1 view .LVU108
+ 418 0004 30B5     		push	{r4, r5, lr}
+ 419              	.LCFI11:
+ 420              		.cfi_def_cfa_offset 12
+ 421              		.cfi_offset 4, -12
+ARM GAS  /tmp/ccJAZzc1.s 			page 21
+
+
+ 422              		.cfi_offset 5, -8
+ 423              		.cfi_offset 14, -4
+ 424 0006 87B0     		sub	sp, sp, #28
+ 425              	.LCFI12:
+ 426              		.cfi_def_cfa_offset 40
+ 188:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* DeInit the GPIO_LED pin */
+ 427              		.loc 1 188 5 is_stmt 1 view .LVU109
+ 428 0008 0A4B     		ldr	r3, .L32
+ 429 000a 33F81040 		ldrh	r4, [r3, r0, lsl #1]
+ 430 000e 0A4B     		ldr	r3, .L32+4
+ 431 0010 53F82050 		ldr	r5, [r3, r0, lsl #2]
+ 432 0014 0022     		movs	r2, #0
+ 433 0016 2146     		mov	r1, r4
+ 434 0018 2846     		mov	r0, r5
+ 435              	.LVL15:
+ 188:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     /* DeInit the GPIO_LED pin */
+ 436              		.loc 1 188 5 is_stmt 0 view .LVU110
+ 437 001a FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 438              	.LVL16:
+ 190:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_DeInit(LED_PORT[Led], gpio_init_structure.Pin);
+ 439              		.loc 1 190 5 is_stmt 1 view .LVU111
+ 190:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_DeInit(LED_PORT[Led], gpio_init_structure.Pin);
+ 440              		.loc 1 190 29 is_stmt 0 view .LVU112
+ 441 001e 0194     		str	r4, [sp, #4]
+ 191:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 442              		.loc 1 191 5 is_stmt 1 view .LVU113
+ 443 0020 2146     		mov	r1, r4
+ 444 0022 2846     		mov	r0, r5
+ 445 0024 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 446              	.LVL17:
+ 178:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef  gpio_init_structure;
+ 447              		.loc 1 178 11 is_stmt 0 view .LVU114
+ 448 0028 0020     		movs	r0, #0
+ 195:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 449              		.loc 1 195 1 view .LVU115
+ 450 002a 07B0     		add	sp, sp, #28
+ 451              	.LCFI13:
+ 452              		.cfi_def_cfa_offset 12
+ 453              		@ sp needed
+ 454 002c 30BD     		pop	{r4, r5, pc}
+ 455              	.LVL18:
+ 456              	.L27:
+ 457              	.LCFI14:
+ 458              		.cfi_def_cfa_offset 0
+ 459              		.cfi_restore 4
+ 460              		.cfi_restore 5
+ 461              		.cfi_restore 14
+ 183:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 462              		.loc 1 183 9 view .LVU116
+ 463 002e 6FF00100 		mvn	r0, #1
+ 464              	.LVL19:
+ 194:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 465              		.loc 1 194 3 is_stmt 1 view .LVU117
+ 195:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 466              		.loc 1 195 1 is_stmt 0 view .LVU118
+ 467 0032 7047     		bx	lr
+ 468              	.L33:
+ARM GAS  /tmp/ccJAZzc1.s 			page 22
+
+
+ 469              		.align	2
+ 470              	.L32:
+ 471 0034 00000000 		.word	.LANCHOR0
+ 472 0038 00000000 		.word	.LANCHOR1
+ 473              		.cfi_endproc
+ 474              	.LFE134:
+ 476              		.section	.text.BSP_LED_On,"ax",%progbits
+ 477              		.align	1
+ 478              		.global	BSP_LED_On
+ 479              		.syntax unified
+ 480              		.thumb
+ 481              		.thumb_func
+ 482              		.fpu fpv4-sp-d16
+ 484              	BSP_LED_On:
+ 485              	.LVL20:
+ 486              	.LFB135:
+ 207:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 487              		.loc 1 207 1 is_stmt 1 view -0
+ 488              		.cfi_startproc
+ 489              		@ args = 0, pretend = 0, frame = 0
+ 490              		@ frame_needed = 0, uses_anonymous_args = 0
+ 208:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 491              		.loc 1 208 3 view .LVU120
+ 210:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 492              		.loc 1 210 3 view .LVU121
+ 210:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 493              		.loc 1 210 5 is_stmt 0 view .LVU122
+ 494 0000 0228     		cmp	r0, #2
+ 495 0002 0BD8     		bhi	.L36
+ 207:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 496              		.loc 1 207 1 view .LVU123
+ 497 0004 08B5     		push	{r3, lr}
+ 498              	.LCFI15:
+ 499              		.cfi_def_cfa_offset 8
+ 500              		.cfi_offset 3, -8
+ 501              		.cfi_offset 14, -4
+ 216:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 502              		.loc 1 216 5 is_stmt 1 view .LVU124
+ 503 0006 0122     		movs	r2, #1
+ 504 0008 064B     		ldr	r3, .L41
+ 505 000a 33F81010 		ldrh	r1, [r3, r0, lsl #1]
+ 506 000e 064B     		ldr	r3, .L41+4
+ 507 0010 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 508              	.LVL21:
+ 216:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 509              		.loc 1 216 5 is_stmt 0 view .LVU125
+ 510 0014 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 511              	.LVL22:
+ 208:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 512              		.loc 1 208 11 view .LVU126
+ 513 0018 0020     		movs	r0, #0
+ 220:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 514              		.loc 1 220 1 view .LVU127
+ 515 001a 08BD     		pop	{r3, pc}
+ 516              	.LVL23:
+ 517              	.L36:
+ 518              	.LCFI16:
+ARM GAS  /tmp/ccJAZzc1.s 			page 23
+
+
+ 519              		.cfi_def_cfa_offset 0
+ 520              		.cfi_restore 3
+ 521              		.cfi_restore 14
+ 212:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 522              		.loc 1 212 9 view .LVU128
+ 523 001c 6FF00100 		mvn	r0, #1
+ 524              	.LVL24:
+ 219:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 525              		.loc 1 219 3 is_stmt 1 view .LVU129
+ 220:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 526              		.loc 1 220 1 is_stmt 0 view .LVU130
+ 527 0020 7047     		bx	lr
+ 528              	.L42:
+ 529 0022 00BF     		.align	2
+ 530              	.L41:
+ 531 0024 00000000 		.word	.LANCHOR0
+ 532 0028 00000000 		.word	.LANCHOR1
+ 533              		.cfi_endproc
+ 534              	.LFE135:
+ 536              		.section	.text.BSP_LED_Off,"ax",%progbits
+ 537              		.align	1
+ 538              		.global	BSP_LED_Off
+ 539              		.syntax unified
+ 540              		.thumb
+ 541              		.thumb_func
+ 542              		.fpu fpv4-sp-d16
+ 544              	BSP_LED_Off:
+ 545              	.LVL25:
+ 546              	.LFB136:
+ 232:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 547              		.loc 1 232 1 is_stmt 1 view -0
+ 548              		.cfi_startproc
+ 549              		@ args = 0, pretend = 0, frame = 0
+ 550              		@ frame_needed = 0, uses_anonymous_args = 0
+ 233:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 551              		.loc 1 233 3 view .LVU132
+ 235:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 552              		.loc 1 235 3 view .LVU133
+ 235:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 553              		.loc 1 235 5 is_stmt 0 view .LVU134
+ 554 0000 0228     		cmp	r0, #2
+ 555 0002 0BD8     		bhi	.L45
+ 232:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 556              		.loc 1 232 1 view .LVU135
+ 557 0004 08B5     		push	{r3, lr}
+ 558              	.LCFI17:
+ 559              		.cfi_def_cfa_offset 8
+ 560              		.cfi_offset 3, -8
+ 561              		.cfi_offset 14, -4
+ 241:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 562              		.loc 1 241 5 is_stmt 1 view .LVU136
+ 563 0006 0022     		movs	r2, #0
+ 564 0008 064B     		ldr	r3, .L50
+ 565 000a 33F81010 		ldrh	r1, [r3, r0, lsl #1]
+ 566 000e 064B     		ldr	r3, .L50+4
+ 567 0010 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 568              	.LVL26:
+ARM GAS  /tmp/ccJAZzc1.s 			page 24
+
+
+ 241:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 569              		.loc 1 241 5 is_stmt 0 view .LVU137
+ 570 0014 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 571              	.LVL27:
+ 233:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 572              		.loc 1 233 11 view .LVU138
+ 573 0018 0020     		movs	r0, #0
+ 245:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 574              		.loc 1 245 1 view .LVU139
+ 575 001a 08BD     		pop	{r3, pc}
+ 576              	.LVL28:
+ 577              	.L45:
+ 578              	.LCFI18:
+ 579              		.cfi_def_cfa_offset 0
+ 580              		.cfi_restore 3
+ 581              		.cfi_restore 14
+ 237:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 582              		.loc 1 237 9 view .LVU140
+ 583 001c 6FF00100 		mvn	r0, #1
+ 584              	.LVL29:
+ 244:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 585              		.loc 1 244 3 is_stmt 1 view .LVU141
+ 245:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 586              		.loc 1 245 1 is_stmt 0 view .LVU142
+ 587 0020 7047     		bx	lr
+ 588              	.L51:
+ 589 0022 00BF     		.align	2
+ 590              	.L50:
+ 591 0024 00000000 		.word	.LANCHOR0
+ 592 0028 00000000 		.word	.LANCHOR1
+ 593              		.cfi_endproc
+ 594              	.LFE136:
+ 596              		.section	.text.BSP_LED_Toggle,"ax",%progbits
+ 597              		.align	1
+ 598              		.global	BSP_LED_Toggle
+ 599              		.syntax unified
+ 600              		.thumb
+ 601              		.thumb_func
+ 602              		.fpu fpv4-sp-d16
+ 604              	BSP_LED_Toggle:
+ 605              	.LVL30:
+ 606              	.LFB137:
+ 257:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 607              		.loc 1 257 1 is_stmt 1 view -0
+ 608              		.cfi_startproc
+ 609              		@ args = 0, pretend = 0, frame = 0
+ 610              		@ frame_needed = 0, uses_anonymous_args = 0
+ 258:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 611              		.loc 1 258 3 view .LVU144
+ 260:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 612              		.loc 1 260 3 view .LVU145
+ 260:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 613              		.loc 1 260 5 is_stmt 0 view .LVU146
+ 614 0000 0228     		cmp	r0, #2
+ 615 0002 0AD8     		bhi	.L54
+ 257:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 616              		.loc 1 257 1 view .LVU147
+ARM GAS  /tmp/ccJAZzc1.s 			page 25
+
+
+ 617 0004 08B5     		push	{r3, lr}
+ 618              	.LCFI19:
+ 619              		.cfi_def_cfa_offset 8
+ 620              		.cfi_offset 3, -8
+ 621              		.cfi_offset 14, -4
+ 266:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 622              		.loc 1 266 5 is_stmt 1 view .LVU148
+ 623 0006 064B     		ldr	r3, .L59
+ 624 0008 33F81010 		ldrh	r1, [r3, r0, lsl #1]
+ 625 000c 054B     		ldr	r3, .L59+4
+ 626 000e 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 627              	.LVL31:
+ 266:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 628              		.loc 1 266 5 is_stmt 0 view .LVU149
+ 629 0012 FFF7FEFF 		bl	HAL_GPIO_TogglePin
+ 630              	.LVL32:
+ 258:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 631              		.loc 1 258 11 view .LVU150
+ 632 0016 0020     		movs	r0, #0
+ 270:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 633              		.loc 1 270 1 view .LVU151
+ 634 0018 08BD     		pop	{r3, pc}
+ 635              	.LVL33:
+ 636              	.L54:
+ 637              	.LCFI20:
+ 638              		.cfi_def_cfa_offset 0
+ 639              		.cfi_restore 3
+ 640              		.cfi_restore 14
+ 262:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 641              		.loc 1 262 9 view .LVU152
+ 642 001a 6FF00100 		mvn	r0, #1
+ 643              	.LVL34:
+ 269:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 644              		.loc 1 269 3 is_stmt 1 view .LVU153
+ 270:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 645              		.loc 1 270 1 is_stmt 0 view .LVU154
+ 646 001e 7047     		bx	lr
+ 647              	.L60:
+ 648              		.align	2
+ 649              	.L59:
+ 650 0020 00000000 		.word	.LANCHOR0
+ 651 0024 00000000 		.word	.LANCHOR1
+ 652              		.cfi_endproc
+ 653              	.LFE137:
+ 655              		.section	.text.BSP_LED_GetState,"ax",%progbits
+ 656              		.align	1
+ 657              		.global	BSP_LED_GetState
+ 658              		.syntax unified
+ 659              		.thumb
+ 660              		.thumb_func
+ 661              		.fpu fpv4-sp-d16
+ 663              	BSP_LED_GetState:
+ 664              	.LVL35:
+ 665              	.LFB138:
+ 282:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret;
+ 666              		.loc 1 282 1 is_stmt 1 view -0
+ 667              		.cfi_startproc
+ARM GAS  /tmp/ccJAZzc1.s 			page 26
+
+
+ 668              		@ args = 0, pretend = 0, frame = 0
+ 669              		@ frame_needed = 0, uses_anonymous_args = 0
+ 283:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 670              		.loc 1 283 3 view .LVU156
+ 285:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 671              		.loc 1 285 3 view .LVU157
+ 285:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 672              		.loc 1 285 5 is_stmt 0 view .LVU158
+ 673 0000 0228     		cmp	r0, #2
+ 674 0002 09D8     		bhi	.L63
+ 282:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret;
+ 675              		.loc 1 282 1 view .LVU159
+ 676 0004 08B5     		push	{r3, lr}
+ 677              	.LCFI21:
+ 678              		.cfi_def_cfa_offset 8
+ 679              		.cfi_offset 3, -8
+ 680              		.cfi_offset 14, -4
+ 291:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 681              		.loc 1 291 5 is_stmt 1 view .LVU160
+ 291:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 682              		.loc 1 291 20 is_stmt 0 view .LVU161
+ 683 0006 064B     		ldr	r3, .L68
+ 684 0008 33F81010 		ldrh	r1, [r3, r0, lsl #1]
+ 685 000c 054B     		ldr	r3, .L68+4
+ 686 000e 53F82000 		ldr	r0, [r3, r0, lsl #2]
+ 687              	.LVL36:
+ 291:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 688              		.loc 1 291 20 view .LVU162
+ 689 0012 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 690              	.LVL37:
+ 295:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 691              		.loc 1 295 1 view .LVU163
+ 692 0016 08BD     		pop	{r3, pc}
+ 693              	.LVL38:
+ 694              	.L63:
+ 695              	.LCFI22:
+ 696              		.cfi_def_cfa_offset 0
+ 697              		.cfi_restore 3
+ 698              		.cfi_restore 14
+ 287:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 699              		.loc 1 287 9 view .LVU164
+ 700 0018 6FF00100 		mvn	r0, #1
+ 701              	.LVL39:
+ 294:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 702              		.loc 1 294 3 is_stmt 1 view .LVU165
+ 295:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 703              		.loc 1 295 1 is_stmt 0 view .LVU166
+ 704 001c 7047     		bx	lr
+ 705              	.L69:
+ 706 001e 00BF     		.align	2
+ 707              	.L68:
+ 708 0020 00000000 		.word	.LANCHOR0
+ 709 0024 00000000 		.word	.LANCHOR1
+ 710              		.cfi_endproc
+ 711              	.LFE138:
+ 713              		.section	.text.BSP_PB_Init,"ax",%progbits
+ 714              		.align	1
+ARM GAS  /tmp/ccJAZzc1.s 			page 27
+
+
+ 715              		.global	BSP_PB_Init
+ 716              		.syntax unified
+ 717              		.thumb
+ 718              		.thumb_func
+ 719              		.fpu fpv4-sp-d16
+ 721              	BSP_PB_Init:
+ 722              	.LVL40:
+ 723              	.LFB139:
+ 309:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 724              		.loc 1 309 1 is_stmt 1 view -0
+ 725              		.cfi_startproc
+ 726              		@ args = 0, pretend = 0, frame = 24
+ 727              		@ frame_needed = 0, uses_anonymous_args = 0
+ 309:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 728              		.loc 1 309 1 is_stmt 0 view .LVU168
+ 729 0000 10B5     		push	{r4, lr}
+ 730              	.LCFI23:
+ 731              		.cfi_def_cfa_offset 8
+ 732              		.cfi_offset 4, -8
+ 733              		.cfi_offset 14, -4
+ 734 0002 86B0     		sub	sp, sp, #24
+ 735              	.LCFI24:
+ 736              		.cfi_def_cfa_offset 32
+ 310:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static BSP_EXTI_LineCallback ButtonCallback[BUTTONn] = {BUTTON_USER_EXTI_Callback};
+ 737              		.loc 1 310 3 is_stmt 1 view .LVU169
+ 311:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static uint32_t  BSP_BUTTON_PRIO [BUTTONn] = {BSP_BUTTON_USER_IT_PRIORITY};
+ 738              		.loc 1 311 3 view .LVU170
+ 312:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   static const uint32_t BUTTON_EXTI_LINE[BUTTONn] = {BUTTON_USER_EXTI_LINE};
+ 739              		.loc 1 312 3 view .LVU171
+ 313:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 740              		.loc 1 313 3 view .LVU172
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 741              		.loc 1 316 3 view .LVU173
+ 742              	.LBB8:
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 743              		.loc 1 316 3 view .LVU174
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 744              		.loc 1 316 3 view .LVU175
+ 745 0004 1C4B     		ldr	r3, .L74
+ 746 0006 D3F8E020 		ldr	r2, [r3, #224]
+ 747 000a 42F00402 		orr	r2, r2, #4
+ 748 000e C3F8E020 		str	r2, [r3, #224]
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 749              		.loc 1 316 3 view .LVU176
+ 750 0012 D3F8E030 		ldr	r3, [r3, #224]
+ 751 0016 03F00403 		and	r3, r3, #4
+ 752 001a 0093     		str	r3, [sp]
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 753              		.loc 1 316 3 view .LVU177
+ 754 001c 009B     		ldr	r3, [sp]
+ 755              	.LBE8:
+ 316:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 756              		.loc 1 316 3 view .LVU178
+ 318:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pull = GPIO_PULLDOWN;
+ 757              		.loc 1 318 3 view .LVU179
+ 318:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Pull = GPIO_PULLDOWN;
+ 758              		.loc 1 318 27 is_stmt 0 view .LVU180
+ARM GAS  /tmp/ccJAZzc1.s 			page 28
+
+
+ 759 001e 4FF40053 		mov	r3, #8192
+ 760 0022 0193     		str	r3, [sp, #4]
+ 319:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Speed = GPIO_SPEED_FREQ_HIGH;
+ 761              		.loc 1 319 3 is_stmt 1 view .LVU181
+ 319:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   gpio_init_structure.Speed = GPIO_SPEED_FREQ_HIGH;
+ 762              		.loc 1 319 28 is_stmt 0 view .LVU182
+ 763 0024 0223     		movs	r3, #2
+ 764 0026 0393     		str	r3, [sp, #12]
+ 320:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 765              		.loc 1 320 3 is_stmt 1 view .LVU183
+ 320:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 766              		.loc 1 320 29 is_stmt 0 view .LVU184
+ 767 0028 0493     		str	r3, [sp, #16]
+ 322:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 768              		.loc 1 322 3 is_stmt 1 view .LVU185
+ 322:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 769              		.loc 1 322 5 is_stmt 0 view .LVU186
+ 770 002a 41B9     		cbnz	r1, .L71
+ 325:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT [Button], &gpio_init_structure);
+ 771              		.loc 1 325 5 is_stmt 1 view .LVU187
+ 325:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_GPIO_Init(BUTTON_PORT [Button], &gpio_init_structure);
+ 772              		.loc 1 325 30 is_stmt 0 view .LVU188
+ 773 002c 0023     		movs	r3, #0
+ 774 002e 0293     		str	r3, [sp, #8]
+ 326:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 775              		.loc 1 326 5 is_stmt 1 view .LVU189
+ 776 0030 01A9     		add	r1, sp, #4
+ 777              	.LVL41:
+ 326:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 778              		.loc 1 326 5 is_stmt 0 view .LVU190
+ 779 0032 1248     		ldr	r0, .L74+4
+ 780              	.LVL42:
+ 326:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 781              		.loc 1 326 5 view .LVU191
+ 782 0034 FFF7FEFF 		bl	HAL_GPIO_Init
+ 783              	.LVL43:
+ 784              	.L72:
+ 343:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 785              		.loc 1 343 3 is_stmt 1 view .LVU192
+ 344:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 786              		.loc 1 344 1 is_stmt 0 view .LVU193
+ 787 0038 0020     		movs	r0, #0
+ 788 003a 06B0     		add	sp, sp, #24
+ 789              	.LCFI25:
+ 790              		.cfi_remember_state
+ 791              		.cfi_def_cfa_offset 8
+ 792              		@ sp needed
+ 793 003c 10BD     		pop	{r4, pc}
+ 794              	.LVL44:
+ 795              	.L71:
+ 796              	.LCFI26:
+ 797              		.cfi_restore_state
+ 344:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 798              		.loc 1 344 1 view .LVU194
+ 799 003e 0446     		mov	r4, r0
+ 331:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 800              		.loc 1 331 5 is_stmt 1 view .LVU195
+ARM GAS  /tmp/ccJAZzc1.s 			page 29
+
+
+ 331:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 801              		.loc 1 331 30 is_stmt 0 view .LVU196
+ 802 0040 4FF48813 		mov	r3, #1114112
+ 803 0044 0293     		str	r3, [sp, #8]
+ 333:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 804              		.loc 1 333 5 is_stmt 1 view .LVU197
+ 805 0046 01A9     		add	r1, sp, #4
+ 806              	.LVL45:
+ 333:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 807              		.loc 1 333 5 is_stmt 0 view .LVU198
+ 808 0048 0C48     		ldr	r0, .L74+4
+ 809              	.LVL46:
+ 333:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 810              		.loc 1 333 5 view .LVU199
+ 811 004a FFF7FEFF 		bl	HAL_GPIO_Init
+ 812              	.LVL47:
+ 335:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     (void)HAL_EXTI_RegisterCallback(&hpb_exti[Button],  HAL_EXTI_COMMON_CB_ID, ButtonCallback[Butto
+ 813              		.loc 1 335 5 is_stmt 1 view .LVU200
+ 335:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     (void)HAL_EXTI_RegisterCallback(&hpb_exti[Button],  HAL_EXTI_COMMON_CB_ID, ButtonCallback[Butto
+ 814              		.loc 1 335 11 is_stmt 0 view .LVU201
+ 815 004e 0C48     		ldr	r0, .L74+8
+ 816 0050 00EBC404 		add	r4, r0, r4, lsl #3
+ 817 0054 0B49     		ldr	r1, .L74+12
+ 818 0056 2046     		mov	r0, r4
+ 819 0058 FFF7FEFF 		bl	HAL_EXTI_GetHandle
+ 820              	.LVL48:
+ 336:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 821              		.loc 1 336 5 is_stmt 1 view .LVU202
+ 336:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 822              		.loc 1 336 11 is_stmt 0 view .LVU203
+ 823 005c 0A4A     		ldr	r2, .L74+16
+ 824 005e 0021     		movs	r1, #0
+ 825 0060 2046     		mov	r0, r4
+ 826 0062 FFF7FEFF 		bl	HAL_EXTI_RegisterCallback
+ 827              	.LVL49:
+ 339:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     HAL_NVIC_EnableIRQ((BUTTON_IRQn[Button]));
+ 828              		.loc 1 339 5 is_stmt 1 view .LVU204
+ 829 0066 0022     		movs	r2, #0
+ 830 0068 0F21     		movs	r1, #15
+ 831 006a 2820     		movs	r0, #40
+ 832 006c FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 833              	.LVL50:
+ 340:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 834              		.loc 1 340 5 view .LVU205
+ 835 0070 2820     		movs	r0, #40
+ 836 0072 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 837              	.LVL51:
+ 838 0076 DFE7     		b	.L72
+ 839              	.L75:
+ 840              		.align	2
+ 841              	.L74:
+ 842 0078 00440258 		.word	1476543488
+ 843 007c 00080258 		.word	1476528128
+ 844 0080 00000000 		.word	.LANCHOR2
+ 845 0084 0D007016 		.word	376438797
+ 846 0088 00000000 		.word	BUTTON_USER_EXTI_Callback
+ 847              		.cfi_endproc
+ARM GAS  /tmp/ccJAZzc1.s 			page 30
+
+
+ 848              	.LFE139:
+ 850              		.section	.text.BSP_PB_DeInit,"ax",%progbits
+ 851              		.align	1
+ 852              		.global	BSP_PB_DeInit
+ 853              		.syntax unified
+ 854              		.thumb
+ 855              		.thumb_func
+ 856              		.fpu fpv4-sp-d16
+ 858              	BSP_PB_DeInit:
+ 859              	.LVL52:
+ 860              	.LFB140:
+ 354:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 861              		.loc 1 354 1 view -0
+ 862              		.cfi_startproc
+ 863              		@ args = 0, pretend = 0, frame = 24
+ 864              		@ frame_needed = 0, uses_anonymous_args = 0
+ 354:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   GPIO_InitTypeDef gpio_init_structure;
+ 865              		.loc 1 354 1 is_stmt 0 view .LVU207
+ 866 0000 10B5     		push	{r4, lr}
+ 867              	.LCFI27:
+ 868              		.cfi_def_cfa_offset 8
+ 869              		.cfi_offset 4, -8
+ 870              		.cfi_offset 14, -4
+ 871 0002 86B0     		sub	sp, sp, #24
+ 872              	.LCFI28:
+ 873              		.cfi_def_cfa_offset 32
+ 355:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 874              		.loc 1 355 3 is_stmt 1 view .LVU208
+ 357:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 875              		.loc 1 357 3 view .LVU209
+ 357:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_NVIC_DisableIRQ((IRQn_Type)(BUTTON_IRQn[Button]));
+ 876              		.loc 1 357 27 is_stmt 0 view .LVU210
+ 877 0004 4FF40054 		mov	r4, #8192
+ 878 0008 0194     		str	r4, [sp, #4]
+ 358:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 879              		.loc 1 358 3 is_stmt 1 view .LVU211
+ 880 000a 2820     		movs	r0, #40
+ 881              	.LVL53:
+ 358:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_GPIO_DeInit(BUTTON_PORT[Button], gpio_init_structure.Pin);
+ 882              		.loc 1 358 3 is_stmt 0 view .LVU212
+ 883 000c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 884              	.LVL54:
+ 359:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 885              		.loc 1 359 3 is_stmt 1 view .LVU213
+ 886 0010 2146     		mov	r1, r4
+ 887 0012 0348     		ldr	r0, .L78
+ 888 0014 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 889              	.LVL55:
+ 361:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 890              		.loc 1 361 3 view .LVU214
+ 362:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 891              		.loc 1 362 1 is_stmt 0 view .LVU215
+ 892 0018 0020     		movs	r0, #0
+ 893 001a 06B0     		add	sp, sp, #24
+ 894              	.LCFI29:
+ 895              		.cfi_def_cfa_offset 8
+ 896              		@ sp needed
+ARM GAS  /tmp/ccJAZzc1.s 			page 31
+
+
+ 897 001c 10BD     		pop	{r4, pc}
+ 898              	.L79:
+ 899 001e 00BF     		.align	2
+ 900              	.L78:
+ 901 0020 00080258 		.word	1476528128
+ 902              		.cfi_endproc
+ 903              	.LFE140:
+ 905              		.section	.text.BSP_PB_GetState,"ax",%progbits
+ 906              		.align	1
+ 907              		.global	BSP_PB_GetState
+ 908              		.syntax unified
+ 909              		.thumb
+ 910              		.thumb_func
+ 911              		.fpu fpv4-sp-d16
+ 913              	BSP_PB_GetState:
+ 914              	.LVL56:
+ 915              	.LFB141:
+ 372:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return (int32_t)HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 916              		.loc 1 372 1 is_stmt 1 view -0
+ 917              		.cfi_startproc
+ 918              		@ args = 0, pretend = 0, frame = 0
+ 919              		@ frame_needed = 0, uses_anonymous_args = 0
+ 372:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return (int32_t)HAL_GPIO_ReadPin(BUTTON_PORT[Button], BUTTON_PIN[Button]);
+ 920              		.loc 1 372 1 is_stmt 0 view .LVU217
+ 921 0000 08B5     		push	{r3, lr}
+ 922              	.LCFI30:
+ 923              		.cfi_def_cfa_offset 8
+ 924              		.cfi_offset 3, -8
+ 925              		.cfi_offset 14, -4
+ 373:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 926              		.loc 1 373 3 is_stmt 1 view .LVU218
+ 373:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 927              		.loc 1 373 19 is_stmt 0 view .LVU219
+ 928 0002 4FF40051 		mov	r1, #8192
+ 929 0006 0248     		ldr	r0, .L82
+ 930              	.LVL57:
+ 373:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 931              		.loc 1 373 19 view .LVU220
+ 932 0008 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 933              	.LVL58:
+ 374:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 934              		.loc 1 374 1 view .LVU221
+ 935 000c 08BD     		pop	{r3, pc}
+ 936              	.L83:
+ 937 000e 00BF     		.align	2
+ 938              	.L82:
+ 939 0010 00080258 		.word	1476528128
+ 940              		.cfi_endproc
+ 941              	.LFE141:
+ 943              		.section	.text.BSP_PB_IRQHandler,"ax",%progbits
+ 944              		.align	1
+ 945              		.global	BSP_PB_IRQHandler
+ 946              		.syntax unified
+ 947              		.thumb
+ 948              		.thumb_func
+ 949              		.fpu fpv4-sp-d16
+ 951              	BSP_PB_IRQHandler:
+ARM GAS  /tmp/ccJAZzc1.s 			page 32
+
+
+ 952              	.LVL59:
+ 953              	.LFB142:
+ 382:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_EXTI_IRQHandler(&hpb_exti[Button]);
+ 954              		.loc 1 382 1 is_stmt 1 view -0
+ 955              		.cfi_startproc
+ 956              		@ args = 0, pretend = 0, frame = 0
+ 957              		@ frame_needed = 0, uses_anonymous_args = 0
+ 382:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_EXTI_IRQHandler(&hpb_exti[Button]);
+ 958              		.loc 1 382 1 is_stmt 0 view .LVU223
+ 959 0000 08B5     		push	{r3, lr}
+ 960              	.LCFI31:
+ 961              		.cfi_def_cfa_offset 8
+ 962              		.cfi_offset 3, -8
+ 963              		.cfi_offset 14, -4
+ 383:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 964              		.loc 1 383 3 is_stmt 1 view .LVU224
+ 965 0002 034B     		ldr	r3, .L86
+ 966 0004 03EBC000 		add	r0, r3, r0, lsl #3
+ 967              	.LVL60:
+ 383:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 968              		.loc 1 383 3 is_stmt 0 view .LVU225
+ 969 0008 FFF7FEFF 		bl	HAL_EXTI_IRQHandler
+ 970              	.LVL61:
+ 384:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 971              		.loc 1 384 1 view .LVU226
+ 972 000c 08BD     		pop	{r3, pc}
+ 973              	.L87:
+ 974 000e 00BF     		.align	2
+ 975              	.L86:
+ 976 0010 00000000 		.word	.LANCHOR2
+ 977              		.cfi_endproc
+ 978              	.LFE142:
+ 980              		.section	.text.BSP_PB_Callback,"ax",%progbits
+ 981              		.align	1
+ 982              		.weak	BSP_PB_Callback
+ 983              		.syntax unified
+ 984              		.thumb
+ 985              		.thumb_func
+ 986              		.fpu fpv4-sp-d16
+ 988              	BSP_PB_Callback:
+ 989              	.LVL62:
+ 990              	.LFB143:
+ 392:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* Prevent unused argument(s) compilation warning */
+ 991              		.loc 1 392 1 is_stmt 1 view -0
+ 992              		.cfi_startproc
+ 993              		@ args = 0, pretend = 0, frame = 0
+ 994              		@ frame_needed = 0, uses_anonymous_args = 0
+ 995              		@ link register save eliminated.
+ 394:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 996              		.loc 1 394 3 view .LVU228
+ 398:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 997              		.loc 1 398 1 is_stmt 0 view .LVU229
+ 998 0000 7047     		bx	lr
+ 999              		.cfi_endproc
+ 1000              	.LFE143:
+ 1002              		.section	.text.BUTTON_USER_EXTI_Callback,"ax",%progbits
+ 1003              		.align	1
+ARM GAS  /tmp/ccJAZzc1.s 			page 33
+
+
+ 1004              		.syntax unified
+ 1005              		.thumb
+ 1006              		.thumb_func
+ 1007              		.fpu fpv4-sp-d16
+ 1009              	BUTTON_USER_EXTI_Callback:
+ 1010              	.LFB149:
+ 614:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   BSP_PB_Callback(BUTTON_USER);
+ 1011              		.loc 1 614 1 is_stmt 1 view -0
+ 1012              		.cfi_startproc
+ 1013              		@ args = 0, pretend = 0, frame = 0
+ 1014              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1015 0000 08B5     		push	{r3, lr}
+ 1016              	.LCFI32:
+ 1017              		.cfi_def_cfa_offset 8
+ 1018              		.cfi_offset 3, -8
+ 1019              		.cfi_offset 14, -4
+ 615:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1020              		.loc 1 615 3 view .LVU231
+ 1021 0002 0020     		movs	r0, #0
+ 1022 0004 FFF7FEFF 		bl	BSP_PB_Callback
+ 1023              	.LVL63:
+ 616:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1024              		.loc 1 616 1 is_stmt 0 view .LVU232
+ 1025 0008 08BD     		pop	{r3, pc}
+ 1026              		.cfi_endproc
+ 1027              	.LFE149:
+ 1029              		.section	.text.BSP_COM_DeInit,"ax",%progbits
+ 1030              		.align	1
+ 1031              		.global	BSP_COM_DeInit
+ 1032              		.syntax unified
+ 1033              		.thumb
+ 1034              		.thumb_func
+ 1035              		.fpu fpv4-sp-d16
+ 1037              	BSP_COM_DeInit:
+ 1038              	.LVL64:
+ 1039              	.LFB145:
+ 448:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 1040              		.loc 1 448 1 is_stmt 1 view -0
+ 1041              		.cfi_startproc
+ 1042              		@ args = 0, pretend = 0, frame = 0
+ 1043              		@ frame_needed = 0, uses_anonymous_args = 0
+ 449:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1044              		.loc 1 449 3 view .LVU234
+ 451:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1045              		.loc 1 451 3 view .LVU235
+ 451:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1046              		.loc 1 451 5 is_stmt 0 view .LVU236
+ 1047 0000 90B9     		cbnz	r0, .L93
+ 448:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 1048              		.loc 1 448 1 view .LVU237
+ 1049 0002 10B5     		push	{r4, lr}
+ 1050              	.LCFI33:
+ 1051              		.cfi_def_cfa_offset 8
+ 1052              		.cfi_offset 4, -8
+ 1053              		.cfi_offset 14, -4
+ 1054 0004 0346     		mov	r3, r0
+ 458:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ARM GAS  /tmp/ccJAZzc1.s 			page 34
+
+
+ 1055              		.loc 1 458 5 is_stmt 1 view .LVU238
+ 458:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1056              		.loc 1 458 40 is_stmt 0 view .LVU239
+ 1057 0006 0B4A     		ldr	r2, .L99
+ 1058 0008 52F82010 		ldr	r1, [r2, r0, lsl #2]
+ 458:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1059              		.loc 1 458 29 view .LVU240
+ 1060 000c 0A4A     		ldr	r2, .L99+4
+ 1061 000e 9420     		movs	r0, #148
+ 1062              	.LVL65:
+ 458:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1063              		.loc 1 458 29 view .LVU241
+ 1064 0010 00FB03F3 		mul	r3, r0, r3
+ 1065 0014 D418     		adds	r4, r2, r3
+ 1066 0016 D150     		str	r1, [r2, r3]
+ 461:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* (USE_HAL_UART_REGISTER_CALLBACKS == 0) */
+ 1067              		.loc 1 461 5 is_stmt 1 view .LVU242
+ 1068 0018 2046     		mov	r0, r4
+ 1069 001a FFF7FEFF 		bl	COM1_MspDeInit
+ 1070              	.LVL66:
+ 464:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1071              		.loc 1 464 5 view .LVU243
+ 464:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1072              		.loc 1 464 8 is_stmt 0 view .LVU244
+ 1073 001e 2046     		mov	r0, r4
+ 1074 0020 FFF7FEFF 		bl	HAL_UART_DeInit
+ 1075              	.LVL67:
+ 464:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1076              		.loc 1 464 7 view .LVU245
+ 1077 0024 18B9     		cbnz	r0, .L94
+ 1078              	.LVL68:
+ 1079              	.L91:
+ 471:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1080              		.loc 1 471 1 view .LVU246
+ 1081 0026 10BD     		pop	{r4, pc}
+ 1082              	.LVL69:
+ 1083              	.L93:
+ 1084              	.LCFI34:
+ 1085              		.cfi_def_cfa_offset 0
+ 1086              		.cfi_restore 4
+ 1087              		.cfi_restore 14
+ 453:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 1088              		.loc 1 453 9 view .LVU247
+ 1089 0028 6FF00100 		mvn	r0, #1
+ 1090              	.LVL70:
+ 471:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1091              		.loc 1 471 1 view .LVU248
+ 1092 002c 7047     		bx	lr
+ 1093              	.L94:
+ 1094              	.LCFI35:
+ 1095              		.cfi_def_cfa_offset 8
+ 1096              		.cfi_offset 4, -8
+ 1097              		.cfi_offset 14, -4
+ 466:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 1098              		.loc 1 466 11 view .LVU249
+ 1099 002e 6FF00300 		mvn	r0, #3
+ 1100              	.LVL71:
+ARM GAS  /tmp/ccJAZzc1.s 			page 35
+
+
+ 470:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1101              		.loc 1 470 3 is_stmt 1 view .LVU250
+ 470:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1102              		.loc 1 470 10 is_stmt 0 view .LVU251
+ 1103 0032 F8E7     		b	.L91
+ 1104              	.L100:
+ 1105              		.align	2
+ 1106              	.L99:
+ 1107 0034 00000000 		.word	.LANCHOR3
+ 1108 0038 00000000 		.word	.LANCHOR4
+ 1109              		.cfi_endproc
+ 1110              	.LFE145:
+ 1112              		.section	.text.MX_USART3_Init,"ax",%progbits
+ 1113              		.align	1
+ 1114              		.weak	MX_USART3_Init
+ 1115              		.syntax unified
+ 1116              		.thumb
+ 1117              		.thumb_func
+ 1118              		.fpu fpv4-sp-d16
+ 1120              	MX_USART3_Init:
+ 1121              	.LVL72:
+ 1122              	.LFB146:
+ 481:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* USART configuration */
+ 1123              		.loc 1 481 1 is_stmt 1 view -0
+ 1124              		.cfi_startproc
+ 1125              		@ args = 0, pretend = 0, frame = 0
+ 1126              		@ frame_needed = 0, uses_anonymous_args = 0
+ 481:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   /* USART configuration */
+ 1127              		.loc 1 481 1 is_stmt 0 view .LVU253
+ 1128 0000 08B5     		push	{r3, lr}
+ 1129              	.LCFI36:
+ 1130              		.cfi_def_cfa_offset 8
+ 1131              		.cfi_offset 3, -8
+ 1132              		.cfi_offset 14, -4
+ 483:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.BaudRate     = COM_Init->BaudRate;
+ 1133              		.loc 1 483 2 is_stmt 1 view .LVU254
+ 483:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.BaudRate     = COM_Init->BaudRate;
+ 1134              		.loc 1 483 38 is_stmt 0 view .LVU255
+ 1135 0002 0A4A     		ldr	r2, .L103
+ 1136 0004 1268     		ldr	r2, [r2]
+ 483:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.BaudRate     = COM_Init->BaudRate;
+ 1137              		.loc 1 483 27 view .LVU256
+ 1138 0006 0260     		str	r2, [r0]
+ 484:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Mode         = UART_MODE_TX_RX;
+ 1139              		.loc 1 484 2 is_stmt 1 view .LVU257
+ 484:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Mode         = UART_MODE_TX_RX;
+ 1140              		.loc 1 484 37 is_stmt 0 view .LVU258
+ 1141 0008 0A68     		ldr	r2, [r1]
+ 484:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Mode         = UART_MODE_TX_RX;
+ 1142              		.loc 1 484 27 view .LVU259
+ 1143 000a 4260     		str	r2, [r0, #4]
+ 485:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Parity       = (uint32_t)COM_Init->Parity;
+ 1144              		.loc 1 485 2 is_stmt 1 view .LVU260
+ 485:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.Parity       = (uint32_t)COM_Init->Parity;
+ 1145              		.loc 1 485 27 is_stmt 0 view .LVU261
+ 1146 000c 0C22     		movs	r2, #12
+ 1147 000e 4261     		str	r2, [r0, #20]
+ARM GAS  /tmp/ccJAZzc1.s 			page 36
+
+
+ 486:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.WordLength   = (uint32_t)COM_Init->WordLength;
+ 1148              		.loc 1 486 2 is_stmt 1 view .LVU262
+ 486:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.WordLength   = (uint32_t)COM_Init->WordLength;
+ 1149              		.loc 1 486 47 is_stmt 0 view .LVU263
+ 1150 0010 4A89     		ldrh	r2, [r1, #10]
+ 486:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.WordLength   = (uint32_t)COM_Init->WordLength;
+ 1151              		.loc 1 486 27 view .LVU264
+ 1152 0012 0261     		str	r2, [r0, #16]
+ 487:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.StopBits     = (uint32_t)COM_Init->StopBits;
+ 1153              		.loc 1 487 2 is_stmt 1 view .LVU265
+ 487:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.StopBits     = (uint32_t)COM_Init->StopBits;
+ 1154              		.loc 1 487 47 is_stmt 0 view .LVU266
+ 1155 0014 4A68     		ldr	r2, [r1, #4]
+ 487:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.StopBits     = (uint32_t)COM_Init->StopBits;
+ 1156              		.loc 1 487 27 view .LVU267
+ 1157 0016 8260     		str	r2, [r0, #8]
+ 488:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.HwFlowCtl    = (uint32_t)COM_Init->HwFlowCtl;
+ 1158              		.loc 1 488 2 is_stmt 1 view .LVU268
+ 488:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.HwFlowCtl    = (uint32_t)COM_Init->HwFlowCtl;
+ 1159              		.loc 1 488 47 is_stmt 0 view .LVU269
+ 1160 0018 0A89     		ldrh	r2, [r1, #8]
+ 488:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.HwFlowCtl    = (uint32_t)COM_Init->HwFlowCtl;
+ 1161              		.loc 1 488 27 view .LVU270
+ 1162 001a C260     		str	r2, [r0, #12]
+ 489:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.OverSampling = UART_OVERSAMPLING_8;
+ 1163              		.loc 1 489 2 is_stmt 1 view .LVU271
+ 489:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.OverSampling = UART_OVERSAMPLING_8;
+ 1164              		.loc 1 489 47 is_stmt 0 view .LVU272
+ 1165 001c 8A89     		ldrh	r2, [r1, #12]
+ 489:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****  huart->Init.OverSampling = UART_OVERSAMPLING_8;
+ 1166              		.loc 1 489 27 view .LVU273
+ 1167 001e 8261     		str	r2, [r0, #24]
+ 490:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1168              		.loc 1 490 2 is_stmt 1 view .LVU274
+ 490:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1169              		.loc 1 490 27 is_stmt 0 view .LVU275
+ 1170 0020 4FF40042 		mov	r2, #32768
+ 1171 0024 C261     		str	r2, [r0, #28]
+ 492:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1172              		.loc 1 492 2 is_stmt 1 view .LVU276
+ 492:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1173              		.loc 1 492 9 is_stmt 0 view .LVU277
+ 1174 0026 FFF7FEFF 		bl	HAL_UART_Init
+ 1175              	.LVL73:
+ 493:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1176              		.loc 1 493 1 view .LVU278
+ 1177 002a 08BD     		pop	{r3, pc}
+ 1178              	.L104:
+ 1179              		.align	2
+ 1180              	.L103:
+ 1181 002c 00000000 		.word	.LANCHOR3
+ 1182              		.cfi_endproc
+ 1183              	.LFE146:
+ 1185              		.section	.text.BSP_COM_Init,"ax",%progbits
+ 1186              		.align	1
+ 1187              		.global	BSP_COM_Init
+ 1188              		.syntax unified
+ARM GAS  /tmp/ccJAZzc1.s 			page 37
+
+
+ 1189              		.thumb
+ 1190              		.thumb_func
+ 1191              		.fpu fpv4-sp-d16
+ 1193              	BSP_COM_Init:
+ 1194              	.LVL74:
+ 1195              	.LFB144:
+ 410:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 1196              		.loc 1 410 1 is_stmt 1 view -0
+ 1197              		.cfi_startproc
+ 1198              		@ args = 0, pretend = 0, frame = 0
+ 1199              		@ frame_needed = 0, uses_anonymous_args = 0
+ 411:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1200              		.loc 1 411 3 view .LVU280
+ 413:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1201              		.loc 1 413 3 view .LVU281
+ 413:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1202              		.loc 1 413 5 is_stmt 0 view .LVU282
+ 1203 0000 70B9     		cbnz	r0, .L107
+ 410:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   int32_t ret = BSP_ERROR_NONE;
+ 1204              		.loc 1 410 1 view .LVU283
+ 1205 0002 38B5     		push	{r3, r4, r5, lr}
+ 1206              	.LCFI37:
+ 1207              		.cfi_def_cfa_offset 16
+ 1208              		.cfi_offset 3, -16
+ 1209              		.cfi_offset 4, -12
+ 1210              		.cfi_offset 5, -8
+ 1211              		.cfi_offset 14, -4
+ 1212 0004 0D46     		mov	r5, r1
+ 421:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #else
+ 1213              		.loc 1 421 5 is_stmt 1 view .LVU284
+ 1214 0006 094C     		ldr	r4, .L113
+ 1215 0008 9422     		movs	r2, #148
+ 1216 000a 02FB0044 		mla	r4, r2, r0, r4
+ 1217 000e 2046     		mov	r0, r4
+ 1218              	.LVL75:
+ 421:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #else
+ 1219              		.loc 1 421 5 is_stmt 0 view .LVU285
+ 1220 0010 FFF7FEFF 		bl	COM1_MspInit
+ 1221              	.LVL76:
+ 432:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1222              		.loc 1 432 5 is_stmt 1 view .LVU286
+ 432:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1223              		.loc 1 432 8 is_stmt 0 view .LVU287
+ 1224 0014 2946     		mov	r1, r5
+ 1225 0016 2046     		mov	r0, r4
+ 1226 0018 FFF7FEFF 		bl	MX_USART3_Init
+ 1227              	.LVL77:
+ 432:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     {
+ 1228              		.loc 1 432 7 view .LVU288
+ 1229 001c 18B9     		cbnz	r0, .L108
+ 1230              	.LVL78:
+ 1231              	.L105:
+ 439:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1232              		.loc 1 439 1 view .LVU289
+ 1233 001e 38BD     		pop	{r3, r4, r5, pc}
+ 1234              	.LVL79:
+ 1235              	.L107:
+ARM GAS  /tmp/ccJAZzc1.s 			page 38
+
+
+ 1236              	.LCFI38:
+ 1237              		.cfi_def_cfa_offset 0
+ 1238              		.cfi_restore 3
+ 1239              		.cfi_restore 4
+ 1240              		.cfi_restore 5
+ 1241              		.cfi_restore 14
+ 415:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 1242              		.loc 1 415 9 view .LVU290
+ 1243 0020 6FF00100 		mvn	r0, #1
+ 1244              	.LVL80:
+ 439:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1245              		.loc 1 439 1 view .LVU291
+ 1246 0024 7047     		bx	lr
+ 1247              	.LVL81:
+ 1248              	.L108:
+ 1249              	.LCFI39:
+ 1250              		.cfi_def_cfa_offset 16
+ 1251              		.cfi_offset 3, -16
+ 1252              		.cfi_offset 4, -12
+ 1253              		.cfi_offset 5, -8
+ 1254              		.cfi_offset 14, -4
+ 434:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****     }
+ 1255              		.loc 1 434 11 view .LVU292
+ 1256 0026 6FF00300 		mvn	r0, #3
+ 1257              	.LVL82:
+ 438:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1258              		.loc 1 438 3 is_stmt 1 view .LVU293
+ 438:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1259              		.loc 1 438 10 is_stmt 0 view .LVU294
+ 1260 002a F8E7     		b	.L105
+ 1261              	.L114:
+ 1262              		.align	2
+ 1263              	.L113:
+ 1264 002c 00000000 		.word	.LANCHOR4
+ 1265              		.cfi_endproc
+ 1266              	.LFE144:
+ 1268              		.section	.text.BSP_COM_SelectLogPort,"ax",%progbits
+ 1269              		.align	1
+ 1270              		.global	BSP_COM_SelectLogPort
+ 1271              		.syntax unified
+ 1272              		.thumb
+ 1273              		.thumb_func
+ 1274              		.fpu fpv4-sp-d16
+ 1276              	BSP_COM_SelectLogPort:
+ 1277              	.LVL83:
+ 1278              	.LFB147:
+ 579:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   if(COM_ActiveLogPort != COM)
+ 1279              		.loc 1 579 1 is_stmt 1 view -0
+ 1280              		.cfi_startproc
+ 1281              		@ args = 0, pretend = 0, frame = 0
+ 1282              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1283              		@ link register save eliminated.
+ 580:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1284              		.loc 1 580 3 view .LVU296
+ 580:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1285              		.loc 1 580 24 is_stmt 0 view .LVU297
+ 1286 0000 034B     		ldr	r3, .L117
+ARM GAS  /tmp/ccJAZzc1.s 			page 39
+
+
+ 1287 0002 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 580:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   {
+ 1288              		.loc 1 580 5 view .LVU298
+ 1289 0004 8342     		cmp	r3, r0
+ 1290 0006 01D0     		beq	.L116
+ 582:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 1291              		.loc 1 582 5 is_stmt 1 view .LVU299
+ 582:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   }
+ 1292              		.loc 1 582 23 is_stmt 0 view .LVU300
+ 1293 0008 014B     		ldr	r3, .L117
+ 1294 000a 1870     		strb	r0, [r3]
+ 1295              	.L116:
+ 584:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1296              		.loc 1 584 3 is_stmt 1 view .LVU301
+ 585:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1297              		.loc 1 585 1 is_stmt 0 view .LVU302
+ 1298 000c 0020     		movs	r0, #0
+ 1299              	.LVL84:
+ 585:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** 
+ 1300              		.loc 1 585 1 view .LVU303
+ 1301 000e 7047     		bx	lr
+ 1302              	.L118:
+ 1303              		.align	2
+ 1304              	.L117:
+ 1305 0010 00000000 		.word	.LANCHOR5
+ 1306              		.cfi_endproc
+ 1307              	.LFE147:
+ 1309              		.section	.text.__io_putchar,"ax",%progbits
+ 1310              		.align	1
+ 1311              		.global	__io_putchar
+ 1312              		.syntax unified
+ 1313              		.thumb
+ 1314              		.thumb_func
+ 1315              		.fpu fpv4-sp-d16
+ 1317              	__io_putchar:
+ 1318              	.LVL85:
+ 1319              	.LFB148:
+ 595:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_UART_Transmit (&hcom_uart [COM_ActiveLogPort], (uint8_t *) &ch, 1, COM_POLL_TIMEOUT);
+ 1320              		.loc 1 595 1 is_stmt 1 view -0
+ 1321              		.cfi_startproc
+ 1322              		@ args = 0, pretend = 0, frame = 8
+ 1323              		@ frame_needed = 0, uses_anonymous_args = 0
+ 595:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   HAL_UART_Transmit (&hcom_uart [COM_ActiveLogPort], (uint8_t *) &ch, 1, COM_POLL_TIMEOUT);
+ 1324              		.loc 1 595 1 is_stmt 0 view .LVU305
+ 1325 0000 10B5     		push	{r4, lr}
+ 1326              	.LCFI40:
+ 1327              		.cfi_def_cfa_offset 8
+ 1328              		.cfi_offset 4, -8
+ 1329              		.cfi_offset 14, -4
+ 1330 0002 82B0     		sub	sp, sp, #8
+ 1331              	.LCFI41:
+ 1332              		.cfi_def_cfa_offset 16
+ 1333 0004 0190     		str	r0, [sp, #4]
+ 596:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ch;
+ 1334              		.loc 1 596 3 is_stmt 1 view .LVU306
+ 596:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ch;
+ 1335              		.loc 1 596 33 is_stmt 0 view .LVU307
+ARM GAS  /tmp/ccJAZzc1.s 			page 40
+
+
+ 1336 0006 084B     		ldr	r3, .L121
+ 1337 0008 1878     		ldrb	r0, [r3]	@ zero_extendqisi2
+ 1338              	.LVL86:
+ 596:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ch;
+ 1339              		.loc 1 596 3 view .LVU308
+ 1340 000a 4FF47A73 		mov	r3, #1000
+ 1341 000e 0122     		movs	r2, #1
+ 1342 0010 01A9     		add	r1, sp, #4
+ 1343              	.LVL87:
+ 596:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c ****   return ch;
+ 1344              		.loc 1 596 3 view .LVU309
+ 1345 0012 064C     		ldr	r4, .L121+4
+ 1346 0014 4FF0940C 		mov	ip, #148
+ 1347 0018 0CFB0040 		mla	r0, ip, r0, r4
+ 1348 001c FFF7FEFF 		bl	HAL_UART_Transmit
+ 1349              	.LVL88:
+ 597:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** }
+ 1350              		.loc 1 597 3 is_stmt 1 view .LVU310
+ 598:../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.c **** #endif /* USE_COM_LOG */
+ 1351              		.loc 1 598 1 is_stmt 0 view .LVU311
+ 1352 0020 0198     		ldr	r0, [sp, #4]
+ 1353 0022 02B0     		add	sp, sp, #8
+ 1354              	.LCFI42:
+ 1355              		.cfi_def_cfa_offset 8
+ 1356              		@ sp needed
+ 1357 0024 10BD     		pop	{r4, pc}
+ 1358              	.L122:
+ 1359 0026 00BF     		.align	2
+ 1360              	.L121:
+ 1361 0028 00000000 		.word	.LANCHOR5
+ 1362 002c 00000000 		.word	.LANCHOR4
+ 1363              		.cfi_endproc
+ 1364              	.LFE148:
+ 1366              		.global	COM_USART
+ 1367              		.global	hcom_uart
+ 1368              		.global	hpb_exti
+ 1369              		.section	.bss.COM_ActiveLogPort,"aw",%nobits
+ 1370              		.set	.LANCHOR5,. + 0
+ 1373              	COM_ActiveLogPort:
+ 1374 0000 00       		.space	1
+ 1375              		.section	.bss.hcom_uart,"aw",%nobits
+ 1376              		.align	2
+ 1377              		.set	.LANCHOR4,. + 0
+ 1380              	hcom_uart:
+ 1381 0000 00000000 		.space	148
+ 1381      00000000 
+ 1381      00000000 
+ 1381      00000000 
+ 1381      00000000 
+ 1382              		.section	.bss.hpb_exti,"aw",%nobits
+ 1383              		.align	2
+ 1384              		.set	.LANCHOR2,. + 0
+ 1387              	hpb_exti:
+ 1388 0000 00000000 		.space	8
+ 1388      00000000 
+ 1389              		.section	.data.COM_USART,"aw"
+ 1390              		.align	2
+ARM GAS  /tmp/ccJAZzc1.s 			page 41
+
+
+ 1391              		.set	.LANCHOR3,. + 0
+ 1394              	COM_USART:
+ 1395 0000 00480040 		.word	1073760256
+ 1396              		.section	.rodata.LED_PIN,"a"
+ 1397              		.align	2
+ 1398              		.set	.LANCHOR0,. + 0
+ 1401              	LED_PIN:
+ 1402 0000 0100     		.short	1
+ 1403 0002 0200     		.short	2
+ 1404 0004 0040     		.short	16384
+ 1405              		.section	.rodata.LED_PORT,"a"
+ 1406              		.align	2
+ 1407              		.set	.LANCHOR1,. + 0
+ 1410              	LED_PORT:
+ 1411 0000 00040258 		.word	1476527104
+ 1412 0004 00100258 		.word	1476530176
+ 1413 0008 00040258 		.word	1476527104
+ 1414              		.text
+ 1415              	.Letext0:
+ 1416              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h755xx.h"
+ 1417              		.file 3 "/usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h"
+ 1418              		.file 4 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1419              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 1420              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 1421              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h"
+ 1422              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 1423              		.file 9 "../../Drivers/BSP/STM32H7xx_Nucleo/stm32h7xx_nucleo.h"
+ 1424              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ARM GAS  /tmp/ccJAZzc1.s 			page 42
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 stm32h7xx_nucleo.c
+     /tmp/ccJAZzc1.s:18     .text.COM1_MspInit:0000000000000000 $t
+     /tmp/ccJAZzc1.s:25     .text.COM1_MspInit:0000000000000000 COM1_MspInit
+     /tmp/ccJAZzc1.s:143    .text.COM1_MspInit:0000000000000084 $d
+     /tmp/ccJAZzc1.s:149    .text.COM1_MspDeInit:0000000000000000 $t
+     /tmp/ccJAZzc1.s:155    .text.COM1_MspDeInit:0000000000000000 COM1_MspDeInit
+     /tmp/ccJAZzc1.s:206    .text.COM1_MspDeInit:0000000000000030 $d
+     /tmp/ccJAZzc1.s:212    .text.BSP_GetVersion:0000000000000000 $t
+     /tmp/ccJAZzc1.s:219    .text.BSP_GetVersion:0000000000000000 BSP_GetVersion
+     /tmp/ccJAZzc1.s:233    .text.BSP_GetVersion:0000000000000004 $d
+     /tmp/ccJAZzc1.s:238    .text.BSP_LED_Init:0000000000000000 $t
+     /tmp/ccJAZzc1.s:245    .text.BSP_LED_Init:0000000000000000 BSP_LED_Init
+     /tmp/ccJAZzc1.s:390    .text.BSP_LED_Init:0000000000000098 $d
+     /tmp/ccJAZzc1.s:397    .text.BSP_LED_DeInit:0000000000000000 $t
+     /tmp/ccJAZzc1.s:404    .text.BSP_LED_DeInit:0000000000000000 BSP_LED_DeInit
+     /tmp/ccJAZzc1.s:471    .text.BSP_LED_DeInit:0000000000000034 $d
+     /tmp/ccJAZzc1.s:477    .text.BSP_LED_On:0000000000000000 $t
+     /tmp/ccJAZzc1.s:484    .text.BSP_LED_On:0000000000000000 BSP_LED_On
+     /tmp/ccJAZzc1.s:531    .text.BSP_LED_On:0000000000000024 $d
+     /tmp/ccJAZzc1.s:537    .text.BSP_LED_Off:0000000000000000 $t
+     /tmp/ccJAZzc1.s:544    .text.BSP_LED_Off:0000000000000000 BSP_LED_Off
+     /tmp/ccJAZzc1.s:591    .text.BSP_LED_Off:0000000000000024 $d
+     /tmp/ccJAZzc1.s:597    .text.BSP_LED_Toggle:0000000000000000 $t
+     /tmp/ccJAZzc1.s:604    .text.BSP_LED_Toggle:0000000000000000 BSP_LED_Toggle
+     /tmp/ccJAZzc1.s:650    .text.BSP_LED_Toggle:0000000000000020 $d
+     /tmp/ccJAZzc1.s:656    .text.BSP_LED_GetState:0000000000000000 $t
+     /tmp/ccJAZzc1.s:663    .text.BSP_LED_GetState:0000000000000000 BSP_LED_GetState
+     /tmp/ccJAZzc1.s:708    .text.BSP_LED_GetState:0000000000000020 $d
+     /tmp/ccJAZzc1.s:714    .text.BSP_PB_Init:0000000000000000 $t
+     /tmp/ccJAZzc1.s:721    .text.BSP_PB_Init:0000000000000000 BSP_PB_Init
+     /tmp/ccJAZzc1.s:842    .text.BSP_PB_Init:0000000000000078 $d
+     /tmp/ccJAZzc1.s:1009   .text.BUTTON_USER_EXTI_Callback:0000000000000000 BUTTON_USER_EXTI_Callback
+     /tmp/ccJAZzc1.s:851    .text.BSP_PB_DeInit:0000000000000000 $t
+     /tmp/ccJAZzc1.s:858    .text.BSP_PB_DeInit:0000000000000000 BSP_PB_DeInit
+     /tmp/ccJAZzc1.s:901    .text.BSP_PB_DeInit:0000000000000020 $d
+     /tmp/ccJAZzc1.s:906    .text.BSP_PB_GetState:0000000000000000 $t
+     /tmp/ccJAZzc1.s:913    .text.BSP_PB_GetState:0000000000000000 BSP_PB_GetState
+     /tmp/ccJAZzc1.s:939    .text.BSP_PB_GetState:0000000000000010 $d
+     /tmp/ccJAZzc1.s:944    .text.BSP_PB_IRQHandler:0000000000000000 $t
+     /tmp/ccJAZzc1.s:951    .text.BSP_PB_IRQHandler:0000000000000000 BSP_PB_IRQHandler
+     /tmp/ccJAZzc1.s:976    .text.BSP_PB_IRQHandler:0000000000000010 $d
+     /tmp/ccJAZzc1.s:981    .text.BSP_PB_Callback:0000000000000000 $t
+     /tmp/ccJAZzc1.s:988    .text.BSP_PB_Callback:0000000000000000 BSP_PB_Callback
+     /tmp/ccJAZzc1.s:1003   .text.BUTTON_USER_EXTI_Callback:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1030   .text.BSP_COM_DeInit:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1037   .text.BSP_COM_DeInit:0000000000000000 BSP_COM_DeInit
+     /tmp/ccJAZzc1.s:1107   .text.BSP_COM_DeInit:0000000000000034 $d
+     /tmp/ccJAZzc1.s:1113   .text.MX_USART3_Init:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1120   .text.MX_USART3_Init:0000000000000000 MX_USART3_Init
+     /tmp/ccJAZzc1.s:1181   .text.MX_USART3_Init:000000000000002c $d
+     /tmp/ccJAZzc1.s:1186   .text.BSP_COM_Init:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1193   .text.BSP_COM_Init:0000000000000000 BSP_COM_Init
+     /tmp/ccJAZzc1.s:1264   .text.BSP_COM_Init:000000000000002c $d
+     /tmp/ccJAZzc1.s:1269   .text.BSP_COM_SelectLogPort:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1276   .text.BSP_COM_SelectLogPort:0000000000000000 BSP_COM_SelectLogPort
+     /tmp/ccJAZzc1.s:1305   .text.BSP_COM_SelectLogPort:0000000000000010 $d
+ARM GAS  /tmp/ccJAZzc1.s 			page 43
+
+
+     /tmp/ccJAZzc1.s:1310   .text.__io_putchar:0000000000000000 $t
+     /tmp/ccJAZzc1.s:1317   .text.__io_putchar:0000000000000000 __io_putchar
+     /tmp/ccJAZzc1.s:1361   .text.__io_putchar:0000000000000028 $d
+     /tmp/ccJAZzc1.s:1394   .data.COM_USART:0000000000000000 COM_USART
+     /tmp/ccJAZzc1.s:1380   .bss.hcom_uart:0000000000000000 hcom_uart
+     /tmp/ccJAZzc1.s:1387   .bss.hpb_exti:0000000000000000 hpb_exti
+     /tmp/ccJAZzc1.s:1373   .bss.COM_ActiveLogPort:0000000000000000 COM_ActiveLogPort
+     /tmp/ccJAZzc1.s:1374   .bss.COM_ActiveLogPort:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1376   .bss.hcom_uart:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1383   .bss.hpb_exti:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1390   .data.COM_USART:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1397   .rodata.LED_PIN:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1401   .rodata.LED_PIN:0000000000000000 LED_PIN
+     /tmp/ccJAZzc1.s:1406   .rodata.LED_PORT:0000000000000000 $d
+     /tmp/ccJAZzc1.s:1410   .rodata.LED_PORT:0000000000000000 LED_PORT
+
+UNDEFINED SYMBOLS
+HAL_GPIO_Init
+HAL_GPIO_DeInit
+HAL_GPIO_WritePin
+HAL_GPIO_TogglePin
+HAL_GPIO_ReadPin
+HAL_EXTI_GetHandle
+HAL_EXTI_RegisterCallback
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ
+HAL_EXTI_IRQHandler
+HAL_UART_DeInit
+HAL_UART_Init
+HAL_UART_Transmit

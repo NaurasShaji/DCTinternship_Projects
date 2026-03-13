@@ -1,0 +1,611 @@
+ARM GAS  /tmp/cchA7Lxz.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 1
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"adc.c"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text.MX_ADC3_Init,"ax",%progbits
+  17              		.align	1
+  18              		.global	MX_ADC3_Init
+  19              		.arch armv7e-m
+  20              		.syntax unified
+  21              		.thumb
+  22              		.thumb_func
+  23              		.fpu fpv5-d16
+  25              	MX_ADC3_Init:
+  26              	.LFB338:
+  27              		.file 1 "../../CM7/Core/Src/adc.c"
+   1:../../CM7/Core/Src/adc.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/Core/Src/adc.c **** /**
+   3:../../CM7/Core/Src/adc.c ****   ******************************************************************************
+   4:../../CM7/Core/Src/adc.c ****   * @file    adc.c
+   5:../../CM7/Core/Src/adc.c ****   * @brief   This file provides code for the configuration
+   6:../../CM7/Core/Src/adc.c ****   *          of the ADC instances.
+   7:../../CM7/Core/Src/adc.c ****   ******************************************************************************
+   8:../../CM7/Core/Src/adc.c ****   * @attention
+   9:../../CM7/Core/Src/adc.c ****   *
+  10:../../CM7/Core/Src/adc.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:../../CM7/Core/Src/adc.c ****   * All rights reserved.
+  12:../../CM7/Core/Src/adc.c ****   *
+  13:../../CM7/Core/Src/adc.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../CM7/Core/Src/adc.c ****   * in the root directory of this software component.
+  15:../../CM7/Core/Src/adc.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../CM7/Core/Src/adc.c ****   *
+  17:../../CM7/Core/Src/adc.c ****   ******************************************************************************
+  18:../../CM7/Core/Src/adc.c ****   */
+  19:../../CM7/Core/Src/adc.c **** /* USER CODE END Header */
+  20:../../CM7/Core/Src/adc.c **** /* Includes ------------------------------------------------------------------*/
+  21:../../CM7/Core/Src/adc.c **** #include "adc.h"
+  22:../../CM7/Core/Src/adc.c **** 
+  23:../../CM7/Core/Src/adc.c **** /* USER CODE BEGIN 0 */
+  24:../../CM7/Core/Src/adc.c **** 
+  25:../../CM7/Core/Src/adc.c **** /* USER CODE END 0 */
+  26:../../CM7/Core/Src/adc.c **** 
+  27:../../CM7/Core/Src/adc.c **** ADC_HandleTypeDef hadc3;
+  28:../../CM7/Core/Src/adc.c **** 
+  29:../../CM7/Core/Src/adc.c **** /* ADC3 init function */
+  30:../../CM7/Core/Src/adc.c **** void MX_ADC3_Init(void)
+  31:../../CM7/Core/Src/adc.c **** {
+ARM GAS  /tmp/cchA7Lxz.s 			page 2
+
+
+  28              		.loc 1 31 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 32
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32 0000 00B5     		push	{lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 4
+  35              		.cfi_offset 14, -4
+  36 0002 89B0     		sub	sp, sp, #36
+  37              	.LCFI1:
+  38              		.cfi_def_cfa_offset 40
+  32:../../CM7/Core/Src/adc.c **** 
+  33:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_Init 0 */
+  34:../../CM7/Core/Src/adc.c **** 
+  35:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_Init 0 */
+  36:../../CM7/Core/Src/adc.c **** 
+  37:../../CM7/Core/Src/adc.c ****   ADC_ChannelConfTypeDef sConfig = {0};
+  39              		.loc 1 37 3 view .LVU1
+  40              		.loc 1 37 26 is_stmt 0 view .LVU2
+  41 0004 0023     		movs	r3, #0
+  42 0006 0193     		str	r3, [sp, #4]
+  43 0008 0293     		str	r3, [sp, #8]
+  44 000a 0393     		str	r3, [sp, #12]
+  45 000c 0493     		str	r3, [sp, #16]
+  46 000e 0593     		str	r3, [sp, #20]
+  47 0010 0693     		str	r3, [sp, #24]
+  48 0012 0793     		str	r3, [sp, #28]
+  38:../../CM7/Core/Src/adc.c **** 
+  39:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_Init 1 */
+  40:../../CM7/Core/Src/adc.c **** 
+  41:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_Init 1 */
+  42:../../CM7/Core/Src/adc.c **** 
+  43:../../CM7/Core/Src/adc.c ****   /** Common config
+  44:../../CM7/Core/Src/adc.c ****   */
+  45:../../CM7/Core/Src/adc.c ****   hadc3.Instance = ADC3;
+  49              		.loc 1 45 3 is_stmt 1 view .LVU3
+  50              		.loc 1 45 18 is_stmt 0 view .LVU4
+  51 0014 1948     		ldr	r0, .L7
+  52 0016 1A4A     		ldr	r2, .L7+4
+  53 0018 0260     		str	r2, [r0]
+  46:../../CM7/Core/Src/adc.c ****   hadc3.Init.Resolution = ADC_RESOLUTION_16B;
+  54              		.loc 1 46 3 is_stmt 1 view .LVU5
+  55              		.loc 1 46 25 is_stmt 0 view .LVU6
+  56 001a 8360     		str	r3, [r0, #8]
+  47:../../CM7/Core/Src/adc.c ****   hadc3.Init.ScanConvMode = ADC_SCAN_DISABLE;
+  57              		.loc 1 47 3 is_stmt 1 view .LVU7
+  58              		.loc 1 47 27 is_stmt 0 view .LVU8
+  59 001c C360     		str	r3, [r0, #12]
+  48:../../CM7/Core/Src/adc.c ****   hadc3.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+  60              		.loc 1 48 3 is_stmt 1 view .LVU9
+  61              		.loc 1 48 27 is_stmt 0 view .LVU10
+  62 001e 0422     		movs	r2, #4
+  63 0020 0261     		str	r2, [r0, #16]
+  49:../../CM7/Core/Src/adc.c ****   hadc3.Init.LowPowerAutoWait = DISABLE;
+  64              		.loc 1 49 3 is_stmt 1 view .LVU11
+  65              		.loc 1 49 31 is_stmt 0 view .LVU12
+  66 0022 0375     		strb	r3, [r0, #20]
+ARM GAS  /tmp/cchA7Lxz.s 			page 3
+
+
+  50:../../CM7/Core/Src/adc.c ****   hadc3.Init.ContinuousConvMode = DISABLE;
+  67              		.loc 1 50 3 is_stmt 1 view .LVU13
+  68              		.loc 1 50 33 is_stmt 0 view .LVU14
+  69 0024 4375     		strb	r3, [r0, #21]
+  51:../../CM7/Core/Src/adc.c ****   hadc3.Init.NbrOfConversion = 1;
+  70              		.loc 1 51 3 is_stmt 1 view .LVU15
+  71              		.loc 1 51 30 is_stmt 0 view .LVU16
+  72 0026 0122     		movs	r2, #1
+  73 0028 8261     		str	r2, [r0, #24]
+  52:../../CM7/Core/Src/adc.c ****   hadc3.Init.DiscontinuousConvMode = DISABLE;
+  74              		.loc 1 52 3 is_stmt 1 view .LVU17
+  75              		.loc 1 52 36 is_stmt 0 view .LVU18
+  76 002a 0377     		strb	r3, [r0, #28]
+  53:../../CM7/Core/Src/adc.c ****   hadc3.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+  77              		.loc 1 53 3 is_stmt 1 view .LVU19
+  78              		.loc 1 53 31 is_stmt 0 view .LVU20
+  79 002c 4362     		str	r3, [r0, #36]
+  54:../../CM7/Core/Src/adc.c ****   hadc3.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
+  80              		.loc 1 54 3 is_stmt 1 view .LVU21
+  81              		.loc 1 54 35 is_stmt 0 view .LVU22
+  82 002e 8362     		str	r3, [r0, #40]
+  55:../../CM7/Core/Src/adc.c ****   hadc3.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DR;
+  83              		.loc 1 55 3 is_stmt 1 view .LVU23
+  84              		.loc 1 55 39 is_stmt 0 view .LVU24
+  85 0030 C362     		str	r3, [r0, #44]
+  56:../../CM7/Core/Src/adc.c ****   hadc3.Init.Overrun = ADC_OVR_DATA_PRESERVED;
+  86              		.loc 1 56 3 is_stmt 1 view .LVU25
+  87              		.loc 1 56 22 is_stmt 0 view .LVU26
+  88 0032 0363     		str	r3, [r0, #48]
+  57:../../CM7/Core/Src/adc.c ****   hadc3.Init.LeftBitShift = ADC_LEFTBITSHIFT_NONE;
+  89              		.loc 1 57 3 is_stmt 1 view .LVU27
+  90              		.loc 1 57 27 is_stmt 0 view .LVU28
+  91 0034 4363     		str	r3, [r0, #52]
+  58:../../CM7/Core/Src/adc.c ****   hadc3.Init.OversamplingMode = DISABLE;
+  92              		.loc 1 58 3 is_stmt 1 view .LVU29
+  93              		.loc 1 58 31 is_stmt 0 view .LVU30
+  94 0036 80F83830 		strb	r3, [r0, #56]
+  59:../../CM7/Core/Src/adc.c ****   hadc3.Init.Oversampling.Ratio = 1;
+  95              		.loc 1 59 3 is_stmt 1 view .LVU31
+  96              		.loc 1 59 33 is_stmt 0 view .LVU32
+  97 003a C263     		str	r2, [r0, #60]
+  60:../../CM7/Core/Src/adc.c ****   if (HAL_ADC_Init(&hadc3) != HAL_OK)
+  98              		.loc 1 60 3 is_stmt 1 view .LVU33
+  99              		.loc 1 60 7 is_stmt 0 view .LVU34
+ 100 003c FFF7FEFF 		bl	HAL_ADC_Init
+ 101              	.LVL0:
+ 102              		.loc 1 60 6 view .LVU35
+ 103 0040 B0B9     		cbnz	r0, .L5
+ 104              	.L2:
+  61:../../CM7/Core/Src/adc.c ****   {
+  62:../../CM7/Core/Src/adc.c ****     Error_Handler();
+  63:../../CM7/Core/Src/adc.c ****   }
+  64:../../CM7/Core/Src/adc.c **** 
+  65:../../CM7/Core/Src/adc.c ****   /** Configure Regular Channel
+  66:../../CM7/Core/Src/adc.c ****   */
+  67:../../CM7/Core/Src/adc.c ****   sConfig.Channel = ADC_CHANNEL_TEMPSENSOR;
+ 105              		.loc 1 67 3 is_stmt 1 view .LVU36
+ARM GAS  /tmp/cchA7Lxz.s 			page 4
+
+
+ 106              		.loc 1 67 19 is_stmt 0 view .LVU37
+ 107 0042 104B     		ldr	r3, .L7+8
+ 108 0044 0193     		str	r3, [sp, #4]
+  68:../../CM7/Core/Src/adc.c ****   sConfig.Rank = ADC_REGULAR_RANK_1;
+ 109              		.loc 1 68 3 is_stmt 1 view .LVU38
+ 110              		.loc 1 68 16 is_stmt 0 view .LVU39
+ 111 0046 0623     		movs	r3, #6
+ 112 0048 0293     		str	r3, [sp, #8]
+  69:../../CM7/Core/Src/adc.c ****   sConfig.SamplingTime = ADC_SAMPLETIME_810CYCLES_5;
+ 113              		.loc 1 69 3 is_stmt 1 view .LVU40
+ 114              		.loc 1 69 24 is_stmt 0 view .LVU41
+ 115 004a 0723     		movs	r3, #7
+ 116 004c 0393     		str	r3, [sp, #12]
+  70:../../CM7/Core/Src/adc.c ****   sConfig.SingleDiff = ADC_SINGLE_ENDED;
+ 117              		.loc 1 70 3 is_stmt 1 view .LVU42
+ 118              		.loc 1 70 22 is_stmt 0 view .LVU43
+ 119 004e 40F2FF73 		movw	r3, #2047
+ 120 0052 0493     		str	r3, [sp, #16]
+  71:../../CM7/Core/Src/adc.c ****   sConfig.OffsetNumber = ADC_OFFSET_NONE;
+ 121              		.loc 1 71 3 is_stmt 1 view .LVU44
+ 122              		.loc 1 71 24 is_stmt 0 view .LVU45
+ 123 0054 0423     		movs	r3, #4
+ 124 0056 0593     		str	r3, [sp, #20]
+  72:../../CM7/Core/Src/adc.c ****   sConfig.Offset = 0;
+ 125              		.loc 1 72 3 is_stmt 1 view .LVU46
+ 126              		.loc 1 72 18 is_stmt 0 view .LVU47
+ 127 0058 0023     		movs	r3, #0
+ 128 005a 0693     		str	r3, [sp, #24]
+  73:../../CM7/Core/Src/adc.c ****   sConfig.OffsetSignedSaturation = DISABLE;
+ 129              		.loc 1 73 3 is_stmt 1 view .LVU48
+ 130              		.loc 1 73 34 is_stmt 0 view .LVU49
+ 131 005c 8DF81D30 		strb	r3, [sp, #29]
+  74:../../CM7/Core/Src/adc.c ****   if (HAL_ADC_ConfigChannel(&hadc3, &sConfig) != HAL_OK)
+ 132              		.loc 1 74 3 is_stmt 1 view .LVU50
+ 133              		.loc 1 74 7 is_stmt 0 view .LVU51
+ 134 0060 01A9     		add	r1, sp, #4
+ 135 0062 0648     		ldr	r0, .L7
+ 136 0064 FFF7FEFF 		bl	HAL_ADC_ConfigChannel
+ 137              	.LVL1:
+ 138              		.loc 1 74 6 view .LVU52
+ 139 0068 28B9     		cbnz	r0, .L6
+ 140              	.L1:
+  75:../../CM7/Core/Src/adc.c ****   {
+  76:../../CM7/Core/Src/adc.c ****     Error_Handler();
+  77:../../CM7/Core/Src/adc.c ****   }
+  78:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_Init 2 */
+  79:../../CM7/Core/Src/adc.c **** 
+  80:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_Init 2 */
+  81:../../CM7/Core/Src/adc.c **** 
+  82:../../CM7/Core/Src/adc.c **** }
+ 141              		.loc 1 82 1 view .LVU53
+ 142 006a 09B0     		add	sp, sp, #36
+ 143              	.LCFI2:
+ 144              		.cfi_remember_state
+ 145              		.cfi_def_cfa_offset 4
+ 146              		@ sp needed
+ 147 006c 5DF804FB 		ldr	pc, [sp], #4
+ARM GAS  /tmp/cchA7Lxz.s 			page 5
+
+
+ 148              	.L5:
+ 149              	.LCFI3:
+ 150              		.cfi_restore_state
+  62:../../CM7/Core/Src/adc.c ****   }
+ 151              		.loc 1 62 5 is_stmt 1 view .LVU54
+ 152 0070 FFF7FEFF 		bl	Error_Handler
+ 153              	.LVL2:
+ 154 0074 E5E7     		b	.L2
+ 155              	.L6:
+  76:../../CM7/Core/Src/adc.c ****   }
+ 156              		.loc 1 76 5 view .LVU55
+ 157 0076 FFF7FEFF 		bl	Error_Handler
+ 158              	.LVL3:
+ 159              		.loc 1 82 1 is_stmt 0 view .LVU56
+ 160 007a F6E7     		b	.L1
+ 161              	.L8:
+ 162              		.align	2
+ 163              	.L7:
+ 164 007c 00000000 		.word	.LANCHOR0
+ 165 0080 00600258 		.word	1476550656
+ 166 0084 000084CB 		.word	-880541696
+ 167              		.cfi_endproc
+ 168              	.LFE338:
+ 170              		.section	.text.HAL_ADC_MspInit,"ax",%progbits
+ 171              		.align	1
+ 172              		.global	HAL_ADC_MspInit
+ 173              		.syntax unified
+ 174              		.thumb
+ 175              		.thumb_func
+ 176              		.fpu fpv5-d16
+ 178              	HAL_ADC_MspInit:
+ 179              	.LVL4:
+ 180              	.LFB339:
+  83:../../CM7/Core/Src/adc.c **** 
+  84:../../CM7/Core/Src/adc.c **** void HAL_ADC_MspInit(ADC_HandleTypeDef* adcHandle)
+  85:../../CM7/Core/Src/adc.c **** {
+ 181              		.loc 1 85 1 is_stmt 1 view -0
+ 182              		.cfi_startproc
+ 183              		@ args = 0, pretend = 0, frame = 200
+ 184              		@ frame_needed = 0, uses_anonymous_args = 0
+ 185              		.loc 1 85 1 is_stmt 0 view .LVU58
+ 186 0000 10B5     		push	{r4, lr}
+ 187              	.LCFI4:
+ 188              		.cfi_def_cfa_offset 8
+ 189              		.cfi_offset 4, -8
+ 190              		.cfi_offset 14, -4
+ 191 0002 B2B0     		sub	sp, sp, #200
+ 192              	.LCFI5:
+ 193              		.cfi_def_cfa_offset 208
+ 194 0004 0446     		mov	r4, r0
+  86:../../CM7/Core/Src/adc.c **** 
+  87:../../CM7/Core/Src/adc.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+ 195              		.loc 1 87 3 is_stmt 1 view .LVU59
+ 196              		.loc 1 87 28 is_stmt 0 view .LVU60
+ 197 0006 C022     		movs	r2, #192
+ 198 0008 0021     		movs	r1, #0
+ 199 000a 02A8     		add	r0, sp, #8
+ARM GAS  /tmp/cchA7Lxz.s 			page 6
+
+
+ 200              	.LVL5:
+ 201              		.loc 1 87 28 view .LVU61
+ 202 000c FFF7FEFF 		bl	memset
+ 203              	.LVL6:
+  88:../../CM7/Core/Src/adc.c ****   if(adcHandle->Instance==ADC3)
+ 204              		.loc 1 88 3 is_stmt 1 view .LVU62
+ 205              		.loc 1 88 15 is_stmt 0 view .LVU63
+ 206 0010 2268     		ldr	r2, [r4]
+ 207              		.loc 1 88 5 view .LVU64
+ 208 0012 1B4B     		ldr	r3, .L15
+ 209 0014 9A42     		cmp	r2, r3
+ 210 0016 01D0     		beq	.L13
+ 211              	.L9:
+  89:../../CM7/Core/Src/adc.c ****   {
+  90:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspInit 0 */
+  91:../../CM7/Core/Src/adc.c **** 
+  92:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_MspInit 0 */
+  93:../../CM7/Core/Src/adc.c **** 
+  94:../../CM7/Core/Src/adc.c ****   /** Initializes the peripherals clock
+  95:../../CM7/Core/Src/adc.c ****   */
+  96:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_ADC;
+  97:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2M = 4;
+  98:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2N = 9;
+  99:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
+ 100:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 2;
+ 101:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
+ 102:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
+ 103:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
+ 104:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 3072.0;
+ 105:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.AdcClockSelection = RCC_ADCCLKSOURCE_PLL2;
+ 106:../../CM7/Core/Src/adc.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 107:../../CM7/Core/Src/adc.c ****     {
+ 108:../../CM7/Core/Src/adc.c ****       Error_Handler();
+ 109:../../CM7/Core/Src/adc.c ****     }
+ 110:../../CM7/Core/Src/adc.c **** 
+ 111:../../CM7/Core/Src/adc.c ****     /* ADC3 clock enable */
+ 112:../../CM7/Core/Src/adc.c ****     __HAL_RCC_ADC3_CLK_ENABLE();
+ 113:../../CM7/Core/Src/adc.c **** 
+ 114:../../CM7/Core/Src/adc.c ****     /* ADC3 interrupt Init */
+ 115:../../CM7/Core/Src/adc.c ****     HAL_NVIC_SetPriority(ADC3_IRQn, 0, 0);
+ 116:../../CM7/Core/Src/adc.c ****     HAL_NVIC_EnableIRQ(ADC3_IRQn);
+ 117:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspInit 1 */
+ 118:../../CM7/Core/Src/adc.c **** 
+ 119:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_MspInit 1 */
+ 120:../../CM7/Core/Src/adc.c ****   }
+ 121:../../CM7/Core/Src/adc.c **** }
+ 212              		.loc 1 121 1 view .LVU65
+ 213 0018 32B0     		add	sp, sp, #200
+ 214              	.LCFI6:
+ 215              		.cfi_remember_state
+ 216              		.cfi_def_cfa_offset 8
+ 217              		@ sp needed
+ 218 001a 10BD     		pop	{r4, pc}
+ 219              	.LVL7:
+ 220              	.L13:
+ 221              	.LCFI7:
+ 222              		.cfi_restore_state
+ARM GAS  /tmp/cchA7Lxz.s 			page 7
+
+
+  96:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2M = 4;
+ 223              		.loc 1 96 5 is_stmt 1 view .LVU66
+  96:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2M = 4;
+ 224              		.loc 1 96 46 is_stmt 0 view .LVU67
+ 225 001c 4FF40022 		mov	r2, #524288
+ 226 0020 0023     		movs	r3, #0
+ 227 0022 CDE90223 		strd	r2, [sp, #8]
+  97:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2N = 9;
+ 228              		.loc 1 97 5 is_stmt 1 view .LVU68
+  97:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2N = 9;
+ 229              		.loc 1 97 36 is_stmt 0 view .LVU69
+ 230 0026 0423     		movs	r3, #4
+ 231 0028 0493     		str	r3, [sp, #16]
+  98:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
+ 232              		.loc 1 98 5 is_stmt 1 view .LVU70
+  98:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2P = 2;
+ 233              		.loc 1 98 36 is_stmt 0 view .LVU71
+ 234 002a 0923     		movs	r3, #9
+ 235 002c 0593     		str	r3, [sp, #20]
+  99:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 2;
+ 236              		.loc 1 99 5 is_stmt 1 view .LVU72
+  99:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2Q = 2;
+ 237              		.loc 1 99 36 is_stmt 0 view .LVU73
+ 238 002e 0223     		movs	r3, #2
+ 239 0030 0693     		str	r3, [sp, #24]
+ 100:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
+ 240              		.loc 1 100 5 is_stmt 1 view .LVU74
+ 100:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2R = 2;
+ 241              		.loc 1 100 36 is_stmt 0 view .LVU75
+ 242 0032 0793     		str	r3, [sp, #28]
+ 101:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
+ 243              		.loc 1 101 5 is_stmt 1 view .LVU76
+ 101:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2RGE = RCC_PLL2VCIRANGE_3;
+ 244              		.loc 1 101 36 is_stmt 0 view .LVU77
+ 245 0034 0893     		str	r3, [sp, #32]
+ 102:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
+ 246              		.loc 1 102 5 is_stmt 1 view .LVU78
+ 102:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2VCOSEL = RCC_PLL2VCOMEDIUM;
+ 247              		.loc 1 102 38 is_stmt 0 view .LVU79
+ 248 0036 C023     		movs	r3, #192
+ 249 0038 0993     		str	r3, [sp, #36]
+ 103:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 3072.0;
+ 250              		.loc 1 103 5 is_stmt 1 view .LVU80
+ 103:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.PLL2.PLL2FRACN = 3072.0;
+ 251              		.loc 1 103 41 is_stmt 0 view .LVU81
+ 252 003a 2023     		movs	r3, #32
+ 253 003c 0A93     		str	r3, [sp, #40]
+ 104:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.AdcClockSelection = RCC_ADCCLKSOURCE_PLL2;
+ 254              		.loc 1 104 5 is_stmt 1 view .LVU82
+ 104:../../CM7/Core/Src/adc.c ****     PeriphClkInitStruct.AdcClockSelection = RCC_ADCCLKSOURCE_PLL2;
+ 255              		.loc 1 104 40 is_stmt 0 view .LVU83
+ 256 003e 4FF44063 		mov	r3, #3072
+ 257 0042 0B93     		str	r3, [sp, #44]
+ 105:../../CM7/Core/Src/adc.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 258              		.loc 1 105 5 is_stmt 1 view .LVU84
+ 106:../../CM7/Core/Src/adc.c ****     {
+ 259              		.loc 1 106 5 view .LVU85
+ARM GAS  /tmp/cchA7Lxz.s 			page 8
+
+
+ 106:../../CM7/Core/Src/adc.c ****     {
+ 260              		.loc 1 106 9 is_stmt 0 view .LVU86
+ 261 0044 02A8     		add	r0, sp, #8
+ 262 0046 FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 263              	.LVL8:
+ 106:../../CM7/Core/Src/adc.c ****     {
+ 264              		.loc 1 106 8 view .LVU87
+ 265 004a A8B9     		cbnz	r0, .L14
+ 266              	.L11:
+ 112:../../CM7/Core/Src/adc.c **** 
+ 267              		.loc 1 112 5 is_stmt 1 view .LVU88
+ 268              	.LBB2:
+ 112:../../CM7/Core/Src/adc.c **** 
+ 269              		.loc 1 112 5 view .LVU89
+ 112:../../CM7/Core/Src/adc.c **** 
+ 270              		.loc 1 112 5 view .LVU90
+ 271 004c 0D4B     		ldr	r3, .L15+4
+ 272 004e D3F8E020 		ldr	r2, [r3, #224]
+ 273 0052 42F08072 		orr	r2, r2, #16777216
+ 274 0056 C3F8E020 		str	r2, [r3, #224]
+ 112:../../CM7/Core/Src/adc.c **** 
+ 275              		.loc 1 112 5 view .LVU91
+ 276 005a D3F8E030 		ldr	r3, [r3, #224]
+ 277 005e 03F08073 		and	r3, r3, #16777216
+ 278 0062 0193     		str	r3, [sp, #4]
+ 112:../../CM7/Core/Src/adc.c **** 
+ 279              		.loc 1 112 5 view .LVU92
+ 280 0064 019B     		ldr	r3, [sp, #4]
+ 281              	.LBE2:
+ 112:../../CM7/Core/Src/adc.c **** 
+ 282              		.loc 1 112 5 view .LVU93
+ 115:../../CM7/Core/Src/adc.c ****     HAL_NVIC_EnableIRQ(ADC3_IRQn);
+ 283              		.loc 1 115 5 view .LVU94
+ 284 0066 0022     		movs	r2, #0
+ 285 0068 1146     		mov	r1, r2
+ 286 006a 7F20     		movs	r0, #127
+ 287 006c FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 288              	.LVL9:
+ 116:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspInit 1 */
+ 289              		.loc 1 116 5 view .LVU95
+ 290 0070 7F20     		movs	r0, #127
+ 291 0072 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 292              	.LVL10:
+ 293              		.loc 1 121 1 is_stmt 0 view .LVU96
+ 294 0076 CFE7     		b	.L9
+ 295              	.L14:
+ 108:../../CM7/Core/Src/adc.c ****     }
+ 296              		.loc 1 108 7 is_stmt 1 view .LVU97
+ 297 0078 FFF7FEFF 		bl	Error_Handler
+ 298              	.LVL11:
+ 299 007c E6E7     		b	.L11
+ 300              	.L16:
+ 301 007e 00BF     		.align	2
+ 302              	.L15:
+ 303 0080 00600258 		.word	1476550656
+ 304 0084 00440258 		.word	1476543488
+ 305              		.cfi_endproc
+ARM GAS  /tmp/cchA7Lxz.s 			page 9
+
+
+ 306              	.LFE339:
+ 308              		.section	.text.HAL_ADC_MspDeInit,"ax",%progbits
+ 309              		.align	1
+ 310              		.global	HAL_ADC_MspDeInit
+ 311              		.syntax unified
+ 312              		.thumb
+ 313              		.thumb_func
+ 314              		.fpu fpv5-d16
+ 316              	HAL_ADC_MspDeInit:
+ 317              	.LVL12:
+ 318              	.LFB340:
+ 122:../../CM7/Core/Src/adc.c **** 
+ 123:../../CM7/Core/Src/adc.c **** void HAL_ADC_MspDeInit(ADC_HandleTypeDef* adcHandle)
+ 124:../../CM7/Core/Src/adc.c **** {
+ 319              		.loc 1 124 1 view -0
+ 320              		.cfi_startproc
+ 321              		@ args = 0, pretend = 0, frame = 0
+ 322              		@ frame_needed = 0, uses_anonymous_args = 0
+ 323              		.loc 1 124 1 is_stmt 0 view .LVU99
+ 324 0000 08B5     		push	{r3, lr}
+ 325              	.LCFI8:
+ 326              		.cfi_def_cfa_offset 8
+ 327              		.cfi_offset 3, -8
+ 328              		.cfi_offset 14, -4
+ 125:../../CM7/Core/Src/adc.c **** 
+ 126:../../CM7/Core/Src/adc.c ****   if(adcHandle->Instance==ADC3)
+ 329              		.loc 1 126 3 is_stmt 1 view .LVU100
+ 330              		.loc 1 126 15 is_stmt 0 view .LVU101
+ 331 0002 0268     		ldr	r2, [r0]
+ 332              		.loc 1 126 5 view .LVU102
+ 333 0004 074B     		ldr	r3, .L21
+ 334 0006 9A42     		cmp	r2, r3
+ 335 0008 00D0     		beq	.L20
+ 336              	.LVL13:
+ 337              	.L17:
+ 127:../../CM7/Core/Src/adc.c ****   {
+ 128:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspDeInit 0 */
+ 129:../../CM7/Core/Src/adc.c **** 
+ 130:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_MspDeInit 0 */
+ 131:../../CM7/Core/Src/adc.c ****     /* Peripheral clock disable */
+ 132:../../CM7/Core/Src/adc.c ****     __HAL_RCC_ADC3_CLK_DISABLE();
+ 133:../../CM7/Core/Src/adc.c **** 
+ 134:../../CM7/Core/Src/adc.c ****     /* ADC3 interrupt Deinit */
+ 135:../../CM7/Core/Src/adc.c ****     HAL_NVIC_DisableIRQ(ADC3_IRQn);
+ 136:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspDeInit 1 */
+ 137:../../CM7/Core/Src/adc.c **** 
+ 138:../../CM7/Core/Src/adc.c ****   /* USER CODE END ADC3_MspDeInit 1 */
+ 139:../../CM7/Core/Src/adc.c ****   }
+ 140:../../CM7/Core/Src/adc.c **** }
+ 338              		.loc 1 140 1 view .LVU103
+ 339 000a 08BD     		pop	{r3, pc}
+ 340              	.LVL14:
+ 341              	.L20:
+ 132:../../CM7/Core/Src/adc.c **** 
+ 342              		.loc 1 132 5 is_stmt 1 view .LVU104
+ 343 000c 064A     		ldr	r2, .L21+4
+ 344 000e D2F8E030 		ldr	r3, [r2, #224]
+ARM GAS  /tmp/cchA7Lxz.s 			page 10
+
+
+ 345 0012 23F08073 		bic	r3, r3, #16777216
+ 346 0016 C2F8E030 		str	r3, [r2, #224]
+ 135:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspDeInit 1 */
+ 347              		.loc 1 135 5 view .LVU105
+ 348 001a 7F20     		movs	r0, #127
+ 349              	.LVL15:
+ 135:../../CM7/Core/Src/adc.c ****   /* USER CODE BEGIN ADC3_MspDeInit 1 */
+ 350              		.loc 1 135 5 is_stmt 0 view .LVU106
+ 351 001c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 352              	.LVL16:
+ 353              		.loc 1 140 1 view .LVU107
+ 354 0020 F3E7     		b	.L17
+ 355              	.L22:
+ 356 0022 00BF     		.align	2
+ 357              	.L21:
+ 358 0024 00600258 		.word	1476550656
+ 359 0028 00440258 		.word	1476543488
+ 360              		.cfi_endproc
+ 361              	.LFE340:
+ 363              		.global	hadc3
+ 364              		.section	.bss.hadc3,"aw",%nobits
+ 365              		.align	2
+ 366              		.set	.LANCHOR0,. + 0
+ 369              	hadc3:
+ 370 0000 00000000 		.space	100
+ 370      00000000 
+ 370      00000000 
+ 370      00000000 
+ 370      00000000 
+ 371              		.text
+ 372              	.Letext0:
+ 373              		.file 2 "/usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h"
+ 374              		.file 3 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h755xx.h"
+ 375              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 376              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 377              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
+ 378              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 379              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_adc.h"
+ 380              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ 381              		.file 10 "../../CM7/Core/Inc/main.h"
+ 382              		.file 11 "../../CM7/Core/Inc/adc.h"
+ 383              		.file 12 "<built-in>"
+ARM GAS  /tmp/cchA7Lxz.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 adc.c
+     /tmp/cchA7Lxz.s:17     .text.MX_ADC3_Init:0000000000000000 $t
+     /tmp/cchA7Lxz.s:25     .text.MX_ADC3_Init:0000000000000000 MX_ADC3_Init
+     /tmp/cchA7Lxz.s:164    .text.MX_ADC3_Init:000000000000007c $d
+     /tmp/cchA7Lxz.s:171    .text.HAL_ADC_MspInit:0000000000000000 $t
+     /tmp/cchA7Lxz.s:178    .text.HAL_ADC_MspInit:0000000000000000 HAL_ADC_MspInit
+     /tmp/cchA7Lxz.s:303    .text.HAL_ADC_MspInit:0000000000000080 $d
+     /tmp/cchA7Lxz.s:309    .text.HAL_ADC_MspDeInit:0000000000000000 $t
+     /tmp/cchA7Lxz.s:316    .text.HAL_ADC_MspDeInit:0000000000000000 HAL_ADC_MspDeInit
+     /tmp/cchA7Lxz.s:358    .text.HAL_ADC_MspDeInit:0000000000000024 $d
+     /tmp/cchA7Lxz.s:369    .bss.hadc3:0000000000000000 hadc3
+     /tmp/cchA7Lxz.s:365    .bss.hadc3:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+HAL_ADC_Init
+HAL_ADC_ConfigChannel
+Error_Handler
+memset
+HAL_RCCEx_PeriphCLKConfig
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ

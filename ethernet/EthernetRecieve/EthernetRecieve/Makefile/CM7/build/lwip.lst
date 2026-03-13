@@ -1,0 +1,671 @@
+ARM GAS  /tmp/ccsA8zuD.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.eabi_attribute 28, 1
+   3              		.eabi_attribute 20, 1
+   4              		.eabi_attribute 21, 1
+   5              		.eabi_attribute 23, 3
+   6              		.eabi_attribute 24, 1
+   7              		.eabi_attribute 25, 1
+   8              		.eabi_attribute 26, 1
+   9              		.eabi_attribute 30, 1
+  10              		.eabi_attribute 34, 1
+  11              		.eabi_attribute 18, 4
+  12              		.file	"lwip.c"
+  13              		.text
+  14              	.Ltext0:
+  15              		.cfi_sections	.debug_frame
+  16              		.section	.text.ethernet_link_status_updated,"ax",%progbits
+  17              		.align	1
+  18              		.arch armv7e-m
+  19              		.syntax unified
+  20              		.thumb
+  21              		.thumb_func
+  22              		.fpu fpv5-d16
+  24              	ethernet_link_status_updated:
+  25              	.LVL0:
+  26              	.LFB172:
+  27              		.file 1 "../../CM7/LWIP/App/lwip.c"
+   1:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/LWIP/App/lwip.c **** /**
+   3:../../CM7/LWIP/App/lwip.c ****  ******************************************************************************
+   4:../../CM7/LWIP/App/lwip.c ****   * File Name          : LWIP.c
+   5:../../CM7/LWIP/App/lwip.c ****   * Description        : This file provides initialization code for LWIP
+   6:../../CM7/LWIP/App/lwip.c ****   *                      middleWare.
+   7:../../CM7/LWIP/App/lwip.c ****   ******************************************************************************
+   8:../../CM7/LWIP/App/lwip.c ****   * @attention
+   9:../../CM7/LWIP/App/lwip.c ****   *
+  10:../../CM7/LWIP/App/lwip.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:../../CM7/LWIP/App/lwip.c ****   * All rights reserved.
+  12:../../CM7/LWIP/App/lwip.c ****   *
+  13:../../CM7/LWIP/App/lwip.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../CM7/LWIP/App/lwip.c ****   * in the root directory of this software component.
+  15:../../CM7/LWIP/App/lwip.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../CM7/LWIP/App/lwip.c ****   *
+  17:../../CM7/LWIP/App/lwip.c ****   ******************************************************************************
+  18:../../CM7/LWIP/App/lwip.c ****   */
+  19:../../CM7/LWIP/App/lwip.c **** /* USER CODE END Header */
+  20:../../CM7/LWIP/App/lwip.c **** 
+  21:../../CM7/LWIP/App/lwip.c **** /* Includes ------------------------------------------------------------------*/
+  22:../../CM7/LWIP/App/lwip.c **** #include "lwip.h"
+  23:../../CM7/LWIP/App/lwip.c **** #include "lwip/init.h"
+  24:../../CM7/LWIP/App/lwip.c **** #include "lwip/netif.h"
+  25:../../CM7/LWIP/App/lwip.c **** #if defined ( __CC_ARM )  /* MDK ARM Compiler */
+  26:../../CM7/LWIP/App/lwip.c **** #include "lwip/sio.h"
+  27:../../CM7/LWIP/App/lwip.c **** #endif /* MDK ARM Compiler */
+  28:../../CM7/LWIP/App/lwip.c **** #include "ethernetif.h"
+  29:../../CM7/LWIP/App/lwip.c **** 
+  30:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 0 */
+  31:../../CM7/LWIP/App/lwip.c **** 
+ARM GAS  /tmp/ccsA8zuD.s 			page 2
+
+
+  32:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 0 */
+  33:../../CM7/LWIP/App/lwip.c **** /* Private function prototypes -----------------------------------------------*/
+  34:../../CM7/LWIP/App/lwip.c **** static void ethernet_link_status_updated(struct netif *netif);
+  35:../../CM7/LWIP/App/lwip.c **** static void Ethernet_Link_Periodic_Handle(struct netif *netif);
+  36:../../CM7/LWIP/App/lwip.c **** /* ETH Variables initialization ----------------------------------------------*/
+  37:../../CM7/LWIP/App/lwip.c **** void Error_Handler(void);
+  38:../../CM7/LWIP/App/lwip.c **** 
+  39:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 1 */
+  40:../../CM7/LWIP/App/lwip.c **** 
+  41:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 1 */
+  42:../../CM7/LWIP/App/lwip.c **** uint32_t EthernetLinkTimer;
+  43:../../CM7/LWIP/App/lwip.c **** 
+  44:../../CM7/LWIP/App/lwip.c **** /* Variables Initialization */
+  45:../../CM7/LWIP/App/lwip.c **** struct netif gnetif;
+  46:../../CM7/LWIP/App/lwip.c **** ip4_addr_t ipaddr;
+  47:../../CM7/LWIP/App/lwip.c **** ip4_addr_t netmask;
+  48:../../CM7/LWIP/App/lwip.c **** ip4_addr_t gw;
+  49:../../CM7/LWIP/App/lwip.c **** uint8_t IP_ADDRESS[4];
+  50:../../CM7/LWIP/App/lwip.c **** uint8_t NETMASK_ADDRESS[4];
+  51:../../CM7/LWIP/App/lwip.c **** uint8_t GATEWAY_ADDRESS[4];
+  52:../../CM7/LWIP/App/lwip.c **** 
+  53:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 2 */
+  54:../../CM7/LWIP/App/lwip.c **** 
+  55:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 2 */
+  56:../../CM7/LWIP/App/lwip.c **** 
+  57:../../CM7/LWIP/App/lwip.c **** /**
+  58:../../CM7/LWIP/App/lwip.c ****   * LwIP initialization function
+  59:../../CM7/LWIP/App/lwip.c ****   */
+  60:../../CM7/LWIP/App/lwip.c **** void MX_LWIP_Init(void)
+  61:../../CM7/LWIP/App/lwip.c **** {
+  62:../../CM7/LWIP/App/lwip.c ****   /* IP addresses initialization */
+  63:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[0] = 192;
+  64:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[1] = 168;
+  65:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[2] = 1;
+  66:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[3] = 200;
+  67:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[0] = 255;
+  68:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[1] = 255;
+  69:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[2] = 255;
+  70:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[3] = 0;
+  71:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[0] = 0;
+  72:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[1] = 0;
+  73:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[2] = 0;
+  74:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[3] = 0;
+  75:../../CM7/LWIP/App/lwip.c **** 
+  76:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN IP_ADDRESSES */
+  77:../../CM7/LWIP/App/lwip.c **** /* USER CODE END IP_ADDRESSES */
+  78:../../CM7/LWIP/App/lwip.c **** 
+  79:../../CM7/LWIP/App/lwip.c ****   /* Initialize the LwIP stack without RTOS */
+  80:../../CM7/LWIP/App/lwip.c ****   lwip_init();
+  81:../../CM7/LWIP/App/lwip.c **** 
+  82:../../CM7/LWIP/App/lwip.c ****   /* IP addresses initialization without DHCP (IPv4) */
+  83:../../CM7/LWIP/App/lwip.c ****   IP4_ADDR(&ipaddr, IP_ADDRESS[0], IP_ADDRESS[1], IP_ADDRESS[2], IP_ADDRESS[3]);
+  84:../../CM7/LWIP/App/lwip.c ****   IP4_ADDR(&netmask, NETMASK_ADDRESS[0], NETMASK_ADDRESS[1] , NETMASK_ADDRESS[2], NETMASK_ADDRESS[3
+  85:../../CM7/LWIP/App/lwip.c ****   IP4_ADDR(&gw, GATEWAY_ADDRESS[0], GATEWAY_ADDRESS[1], GATEWAY_ADDRESS[2], GATEWAY_ADDRESS[3]);
+  86:../../CM7/LWIP/App/lwip.c **** 
+  87:../../CM7/LWIP/App/lwip.c ****   /* add the network interface (IPv4/IPv6) without RTOS */
+  88:../../CM7/LWIP/App/lwip.c ****   netif_add(&gnetif, &ipaddr, &netmask, &gw, NULL, &ethernetif_init, &ethernet_input);
+ARM GAS  /tmp/ccsA8zuD.s 			page 3
+
+
+  89:../../CM7/LWIP/App/lwip.c **** 
+  90:../../CM7/LWIP/App/lwip.c ****   /* Registers the default network interface */
+  91:../../CM7/LWIP/App/lwip.c ****   netif_set_default(&gnetif);
+  92:../../CM7/LWIP/App/lwip.c **** 
+  93:../../CM7/LWIP/App/lwip.c ****   /* We must always bring the network interface up connection or not... */
+  94:../../CM7/LWIP/App/lwip.c ****   netif_set_up(&gnetif);
+  95:../../CM7/LWIP/App/lwip.c **** 
+  96:../../CM7/LWIP/App/lwip.c ****   /* Set the link callback function, this function is called on change of link status*/
+  97:../../CM7/LWIP/App/lwip.c ****   netif_set_link_callback(&gnetif, ethernet_link_status_updated);
+  98:../../CM7/LWIP/App/lwip.c **** 
+  99:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 3 */
+ 100:../../CM7/LWIP/App/lwip.c **** 
+ 101:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 3 */
+ 102:../../CM7/LWIP/App/lwip.c **** }
+ 103:../../CM7/LWIP/App/lwip.c **** 
+ 104:../../CM7/LWIP/App/lwip.c **** #ifdef USE_OBSOLETE_USER_CODE_SECTION_4
+ 105:../../CM7/LWIP/App/lwip.c **** /* Kept to help code migration. (See new 4_1, 4_2... sections) */
+ 106:../../CM7/LWIP/App/lwip.c **** /* Avoid to use this user section which will become obsolete. */
+ 107:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4 */
+ 108:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4 */
+ 109:../../CM7/LWIP/App/lwip.c **** #endif
+ 110:../../CM7/LWIP/App/lwip.c **** 
+ 111:../../CM7/LWIP/App/lwip.c **** /**
+ 112:../../CM7/LWIP/App/lwip.c ****   * @brief  Ethernet Link periodic check
+ 113:../../CM7/LWIP/App/lwip.c ****   * @param  netif
+ 114:../../CM7/LWIP/App/lwip.c ****   * @retval None
+ 115:../../CM7/LWIP/App/lwip.c ****   */
+ 116:../../CM7/LWIP/App/lwip.c **** static void Ethernet_Link_Periodic_Handle(struct netif *netif)
+ 117:../../CM7/LWIP/App/lwip.c **** {
+ 118:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_4_1 */
+ 119:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4_4_1 */
+ 120:../../CM7/LWIP/App/lwip.c **** 
+ 121:../../CM7/LWIP/App/lwip.c ****   /* Ethernet Link every 100ms */
+ 122:../../CM7/LWIP/App/lwip.c ****   if (HAL_GetTick() - EthernetLinkTimer >= 100)
+ 123:../../CM7/LWIP/App/lwip.c ****   {
+ 124:../../CM7/LWIP/App/lwip.c ****     EthernetLinkTimer = HAL_GetTick();
+ 125:../../CM7/LWIP/App/lwip.c ****     ethernet_link_check_state(netif);
+ 126:../../CM7/LWIP/App/lwip.c ****   }
+ 127:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_4 */
+ 128:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4_4 */
+ 129:../../CM7/LWIP/App/lwip.c **** }
+ 130:../../CM7/LWIP/App/lwip.c **** 
+ 131:../../CM7/LWIP/App/lwip.c **** /**
+ 132:../../CM7/LWIP/App/lwip.c ****  * ----------------------------------------------------------------------
+ 133:../../CM7/LWIP/App/lwip.c ****  * Function given to help user to continue LwIP Initialization
+ 134:../../CM7/LWIP/App/lwip.c ****  * Up to user to complete or change this function ...
+ 135:../../CM7/LWIP/App/lwip.c ****  * Up to user to call this function in main.c in while (1) of main(void)
+ 136:../../CM7/LWIP/App/lwip.c ****  *-----------------------------------------------------------------------
+ 137:../../CM7/LWIP/App/lwip.c ****  * Read a received packet from the Ethernet buffers
+ 138:../../CM7/LWIP/App/lwip.c ****  * Send it to the lwIP stack for handling
+ 139:../../CM7/LWIP/App/lwip.c ****  * Handle timeouts if LWIP_TIMERS is set and without RTOS
+ 140:../../CM7/LWIP/App/lwip.c ****  * Handle the llink status if LWIP_NETIF_LINK_CALLBACK is set and without RTOS
+ 141:../../CM7/LWIP/App/lwip.c ****  */
+ 142:../../CM7/LWIP/App/lwip.c **** void MX_LWIP_Process(void)
+ 143:../../CM7/LWIP/App/lwip.c **** {
+ 144:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_1 */
+ 145:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4_1 */
+ARM GAS  /tmp/ccsA8zuD.s 			page 4
+
+
+ 146:../../CM7/LWIP/App/lwip.c ****   ethernetif_input(&gnetif);
+ 147:../../CM7/LWIP/App/lwip.c **** 
+ 148:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_2 */
+ 149:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4_2 */
+ 150:../../CM7/LWIP/App/lwip.c ****   /* Handle timeouts */
+ 151:../../CM7/LWIP/App/lwip.c ****   sys_check_timeouts();
+ 152:../../CM7/LWIP/App/lwip.c **** 
+ 153:../../CM7/LWIP/App/lwip.c ****   Ethernet_Link_Periodic_Handle(&gnetif);
+ 154:../../CM7/LWIP/App/lwip.c **** 
+ 155:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_3 */
+ 156:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 4_3 */
+ 157:../../CM7/LWIP/App/lwip.c **** }
+ 158:../../CM7/LWIP/App/lwip.c **** 
+ 159:../../CM7/LWIP/App/lwip.c **** /**
+ 160:../../CM7/LWIP/App/lwip.c ****   * @brief  Notify the User about the network interface config status
+ 161:../../CM7/LWIP/App/lwip.c ****   * @param  netif: the network interface
+ 162:../../CM7/LWIP/App/lwip.c ****   * @retval None
+ 163:../../CM7/LWIP/App/lwip.c ****   */
+ 164:../../CM7/LWIP/App/lwip.c **** static void ethernet_link_status_updated(struct netif *netif)
+ 165:../../CM7/LWIP/App/lwip.c **** {
+  28              		.loc 1 165 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+ 166:../../CM7/LWIP/App/lwip.c ****   if (netif_is_up(netif))
+  33              		.loc 1 166 3 view .LVU1
+ 167:../../CM7/LWIP/App/lwip.c ****   {
+ 168:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 5 */
+ 169:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 5 */
+ 170:../../CM7/LWIP/App/lwip.c ****   }
+ 171:../../CM7/LWIP/App/lwip.c ****   else /* netif is down */
+ 172:../../CM7/LWIP/App/lwip.c ****   {
+ 173:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 6 */
+ 174:../../CM7/LWIP/App/lwip.c **** /* USER CODE END 6 */
+ 175:../../CM7/LWIP/App/lwip.c ****   }
+  34              		.loc 1 175 3 view .LVU2
+ 176:../../CM7/LWIP/App/lwip.c **** }
+  35              		.loc 1 176 1 is_stmt 0 view .LVU3
+  36 0000 7047     		bx	lr
+  37              		.cfi_endproc
+  38              	.LFE172:
+  40              		.section	.text.Ethernet_Link_Periodic_Handle,"ax",%progbits
+  41              		.align	1
+  42              		.syntax unified
+  43              		.thumb
+  44              		.thumb_func
+  45              		.fpu fpv5-d16
+  47              	Ethernet_Link_Periodic_Handle:
+  48              	.LVL1:
+  49              	.LFB170:
+ 117:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_4_1 */
+  50              		.loc 1 117 1 is_stmt 1 view -0
+  51              		.cfi_startproc
+  52              		@ args = 0, pretend = 0, frame = 0
+  53              		@ frame_needed = 0, uses_anonymous_args = 0
+ 117:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_4_1 */
+ARM GAS  /tmp/ccsA8zuD.s 			page 5
+
+
+  54              		.loc 1 117 1 is_stmt 0 view .LVU5
+  55 0000 10B5     		push	{r4, lr}
+  56              	.LCFI0:
+  57              		.cfi_def_cfa_offset 8
+  58              		.cfi_offset 4, -8
+  59              		.cfi_offset 14, -4
+  60 0002 0446     		mov	r4, r0
+ 122:../../CM7/LWIP/App/lwip.c ****   {
+  61              		.loc 1 122 3 is_stmt 1 view .LVU6
+ 122:../../CM7/LWIP/App/lwip.c ****   {
+  62              		.loc 1 122 7 is_stmt 0 view .LVU7
+  63 0004 FFF7FEFF 		bl	HAL_GetTick
+  64              	.LVL2:
+ 122:../../CM7/LWIP/App/lwip.c ****   {
+  65              		.loc 1 122 21 view .LVU8
+  66 0008 064B     		ldr	r3, .L6
+  67 000a 1B68     		ldr	r3, [r3]
+  68 000c C31A     		subs	r3, r0, r3
+ 122:../../CM7/LWIP/App/lwip.c ****   {
+  69              		.loc 1 122 6 view .LVU9
+  70 000e 632B     		cmp	r3, #99
+  71 0010 00D8     		bhi	.L5
+  72              	.L2:
+ 129:../../CM7/LWIP/App/lwip.c **** 
+  73              		.loc 1 129 1 view .LVU10
+  74 0012 10BD     		pop	{r4, pc}
+  75              	.LVL3:
+  76              	.L5:
+ 124:../../CM7/LWIP/App/lwip.c ****     ethernet_link_check_state(netif);
+  77              		.loc 1 124 5 is_stmt 1 view .LVU11
+ 124:../../CM7/LWIP/App/lwip.c ****     ethernet_link_check_state(netif);
+  78              		.loc 1 124 25 is_stmt 0 view .LVU12
+  79 0014 FFF7FEFF 		bl	HAL_GetTick
+  80              	.LVL4:
+ 124:../../CM7/LWIP/App/lwip.c ****     ethernet_link_check_state(netif);
+  81              		.loc 1 124 23 view .LVU13
+  82 0018 024B     		ldr	r3, .L6
+  83 001a 1860     		str	r0, [r3]
+ 125:../../CM7/LWIP/App/lwip.c ****   }
+  84              		.loc 1 125 5 is_stmt 1 view .LVU14
+  85 001c 2046     		mov	r0, r4
+  86 001e FFF7FEFF 		bl	ethernet_link_check_state
+  87              	.LVL5:
+ 129:../../CM7/LWIP/App/lwip.c **** 
+  88              		.loc 1 129 1 is_stmt 0 view .LVU15
+  89 0022 F6E7     		b	.L2
+  90              	.L7:
+  91              		.align	2
+  92              	.L6:
+  93 0024 00000000 		.word	.LANCHOR0
+  94              		.cfi_endproc
+  95              	.LFE170:
+  97              		.section	.text.MX_LWIP_Init,"ax",%progbits
+  98              		.align	1
+  99              		.global	MX_LWIP_Init
+ 100              		.syntax unified
+ 101              		.thumb
+ARM GAS  /tmp/ccsA8zuD.s 			page 6
+
+
+ 102              		.thumb_func
+ 103              		.fpu fpv5-d16
+ 105              	MX_LWIP_Init:
+ 106              	.LFB169:
+  61:../../CM7/LWIP/App/lwip.c ****   /* IP addresses initialization */
+ 107              		.loc 1 61 1 is_stmt 1 view -0
+ 108              		.cfi_startproc
+ 109              		@ args = 0, pretend = 0, frame = 0
+ 110              		@ frame_needed = 0, uses_anonymous_args = 0
+ 111 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 112              	.LCFI1:
+ 113              		.cfi_def_cfa_offset 20
+ 114              		.cfi_offset 4, -20
+ 115              		.cfi_offset 5, -16
+ 116              		.cfi_offset 6, -12
+ 117              		.cfi_offset 7, -8
+ 118              		.cfi_offset 14, -4
+ 119 0002 85B0     		sub	sp, sp, #20
+ 120              	.LCFI2:
+ 121              		.cfi_def_cfa_offset 40
+  63:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[1] = 168;
+ 122              		.loc 1 63 3 view .LVU17
+  63:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[1] = 168;
+ 123              		.loc 1 63 17 is_stmt 0 view .LVU18
+ 124 0004 384F     		ldr	r7, .L10
+ 125 0006 C023     		movs	r3, #192
+ 126 0008 3B70     		strb	r3, [r7]
+  64:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[2] = 1;
+ 127              		.loc 1 64 3 is_stmt 1 view .LVU19
+  64:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[2] = 1;
+ 128              		.loc 1 64 17 is_stmt 0 view .LVU20
+ 129 000a A823     		movs	r3, #168
+ 130 000c 7B70     		strb	r3, [r7, #1]
+  65:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[3] = 200;
+ 131              		.loc 1 65 3 is_stmt 1 view .LVU21
+  65:../../CM7/LWIP/App/lwip.c ****   IP_ADDRESS[3] = 200;
+ 132              		.loc 1 65 17 is_stmt 0 view .LVU22
+ 133 000e 0123     		movs	r3, #1
+ 134 0010 BB70     		strb	r3, [r7, #2]
+  66:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[0] = 255;
+ 135              		.loc 1 66 3 is_stmt 1 view .LVU23
+  66:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[0] = 255;
+ 136              		.loc 1 66 17 is_stmt 0 view .LVU24
+ 137 0012 C823     		movs	r3, #200
+ 138 0014 FB70     		strb	r3, [r7, #3]
+  67:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[1] = 255;
+ 139              		.loc 1 67 3 is_stmt 1 view .LVU25
+  67:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[1] = 255;
+ 140              		.loc 1 67 22 is_stmt 0 view .LVU26
+ 141 0016 354E     		ldr	r6, .L10+4
+ 142 0018 FF23     		movs	r3, #255
+ 143 001a 3370     		strb	r3, [r6]
+  68:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[2] = 255;
+ 144              		.loc 1 68 3 is_stmt 1 view .LVU27
+  68:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[2] = 255;
+ 145              		.loc 1 68 22 is_stmt 0 view .LVU28
+ 146 001c 7370     		strb	r3, [r6, #1]
+ARM GAS  /tmp/ccsA8zuD.s 			page 7
+
+
+  69:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[3] = 0;
+ 147              		.loc 1 69 3 is_stmt 1 view .LVU29
+  69:../../CM7/LWIP/App/lwip.c ****   NETMASK_ADDRESS[3] = 0;
+ 148              		.loc 1 69 22 is_stmt 0 view .LVU30
+ 149 001e B370     		strb	r3, [r6, #2]
+  70:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[0] = 0;
+ 150              		.loc 1 70 3 is_stmt 1 view .LVU31
+  70:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[0] = 0;
+ 151              		.loc 1 70 22 is_stmt 0 view .LVU32
+ 152 0020 0024     		movs	r4, #0
+ 153 0022 F470     		strb	r4, [r6, #3]
+  71:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[1] = 0;
+ 154              		.loc 1 71 3 is_stmt 1 view .LVU33
+  71:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[1] = 0;
+ 155              		.loc 1 71 22 is_stmt 0 view .LVU34
+ 156 0024 324D     		ldr	r5, .L10+8
+ 157 0026 2C70     		strb	r4, [r5]
+  72:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[2] = 0;
+ 158              		.loc 1 72 3 is_stmt 1 view .LVU35
+  72:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[2] = 0;
+ 159              		.loc 1 72 22 is_stmt 0 view .LVU36
+ 160 0028 6C70     		strb	r4, [r5, #1]
+  73:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[3] = 0;
+ 161              		.loc 1 73 3 is_stmt 1 view .LVU37
+  73:../../CM7/LWIP/App/lwip.c ****   GATEWAY_ADDRESS[3] = 0;
+ 162              		.loc 1 73 22 is_stmt 0 view .LVU38
+ 163 002a AC70     		strb	r4, [r5, #2]
+  74:../../CM7/LWIP/App/lwip.c **** 
+ 164              		.loc 1 74 3 is_stmt 1 view .LVU39
+  74:../../CM7/LWIP/App/lwip.c **** 
+ 165              		.loc 1 74 22 is_stmt 0 view .LVU40
+ 166 002c EC70     		strb	r4, [r5, #3]
+  80:../../CM7/LWIP/App/lwip.c **** 
+ 167              		.loc 1 80 3 is_stmt 1 view .LVU41
+ 168 002e FFF7FEFF 		bl	lwip_init
+ 169              	.LVL6:
+  83:../../CM7/LWIP/App/lwip.c ****   IP4_ADDR(&netmask, NETMASK_ADDRESS[0], NETMASK_ADDRESS[1] , NETMASK_ADDRESS[2], NETMASK_ADDRESS[3
+ 170              		.loc 1 83 3 view .LVU42
+ 171 0032 3A78     		ldrb	r2, [r7]	@ zero_extendqisi2
+ 172 0034 7B78     		ldrb	r3, [r7, #1]	@ zero_extendqisi2
+ 173 0036 1B04     		lsls	r3, r3, #16
+ 174 0038 43EA0263 		orr	r3, r3, r2, lsl #24
+ 175 003c BA78     		ldrb	r2, [r7, #2]	@ zero_extendqisi2
+ 176 003e 43EA0223 		orr	r3, r3, r2, lsl #8
+ 177 0042 F978     		ldrb	r1, [r7, #3]	@ zero_extendqisi2
+ 178 0044 0B43     		orrs	r3, r3, r1
+ 179 0046 1A02     		lsls	r2, r3, #8
+ 180 0048 02F47F02 		and	r2, r2, #16711680
+ 181 004c 42EA0162 		orr	r2, r2, r1, lsl #24
+ 182 0050 190A     		lsrs	r1, r3, #8
+ 183 0052 01F47F41 		and	r1, r1, #65280
+ 184 0056 0A43     		orrs	r2, r2, r1
+ 185 0058 42EA1363 		orr	r3, r2, r3, lsr #24
+ 186 005c 2549     		ldr	r1, .L10+12
+ 187 005e 0B60     		str	r3, [r1]
+  84:../../CM7/LWIP/App/lwip.c ****   IP4_ADDR(&gw, GATEWAY_ADDRESS[0], GATEWAY_ADDRESS[1], GATEWAY_ADDRESS[2], GATEWAY_ADDRESS[3]);
+ 188              		.loc 1 84 3 view .LVU43
+ARM GAS  /tmp/ccsA8zuD.s 			page 8
+
+
+ 189 0060 3278     		ldrb	r2, [r6]	@ zero_extendqisi2
+ 190 0062 7378     		ldrb	r3, [r6, #1]	@ zero_extendqisi2
+ 191 0064 1B04     		lsls	r3, r3, #16
+ 192 0066 43EA0263 		orr	r3, r3, r2, lsl #24
+ 193 006a B278     		ldrb	r2, [r6, #2]	@ zero_extendqisi2
+ 194 006c 43EA0223 		orr	r3, r3, r2, lsl #8
+ 195 0070 F078     		ldrb	r0, [r6, #3]	@ zero_extendqisi2
+ 196 0072 0343     		orrs	r3, r3, r0
+ 197 0074 1A02     		lsls	r2, r3, #8
+ 198 0076 02F47F02 		and	r2, r2, #16711680
+ 199 007a 42EA0062 		orr	r2, r2, r0, lsl #24
+ 200 007e 180A     		lsrs	r0, r3, #8
+ 201 0080 00F47F40 		and	r0, r0, #65280
+ 202 0084 0243     		orrs	r2, r2, r0
+ 203 0086 42EA1363 		orr	r3, r2, r3, lsr #24
+ 204 008a 1B4A     		ldr	r2, .L10+16
+ 205 008c 1360     		str	r3, [r2]
+  85:../../CM7/LWIP/App/lwip.c **** 
+ 206              		.loc 1 85 3 view .LVU44
+ 207 008e 2878     		ldrb	r0, [r5]	@ zero_extendqisi2
+ 208 0090 6B78     		ldrb	r3, [r5, #1]	@ zero_extendqisi2
+ 209 0092 1B04     		lsls	r3, r3, #16
+ 210 0094 43EA0063 		orr	r3, r3, r0, lsl #24
+ 211 0098 A878     		ldrb	r0, [r5, #2]	@ zero_extendqisi2
+ 212 009a 43EA0023 		orr	r3, r3, r0, lsl #8
+ 213 009e ED78     		ldrb	r5, [r5, #3]	@ zero_extendqisi2
+ 214 00a0 2B43     		orrs	r3, r3, r5
+ 215 00a2 1802     		lsls	r0, r3, #8
+ 216 00a4 00F47F00 		and	r0, r0, #16711680
+ 217 00a8 40EA0560 		orr	r0, r0, r5, lsl #24
+ 218 00ac 1D0A     		lsrs	r5, r3, #8
+ 219 00ae 05F47F45 		and	r5, r5, #65280
+ 220 00b2 2843     		orrs	r0, r0, r5
+ 221 00b4 40EA1360 		orr	r0, r0, r3, lsr #24
+ 222 00b8 104B     		ldr	r3, .L10+20
+ 223 00ba 1860     		str	r0, [r3]
+  88:../../CM7/LWIP/App/lwip.c **** 
+ 224              		.loc 1 88 3 view .LVU45
+ 225 00bc 104D     		ldr	r5, .L10+24
+ 226 00be 1148     		ldr	r0, .L10+28
+ 227 00c0 0290     		str	r0, [sp, #8]
+ 228 00c2 1148     		ldr	r0, .L10+32
+ 229 00c4 0190     		str	r0, [sp, #4]
+ 230 00c6 0094     		str	r4, [sp]
+ 231 00c8 2846     		mov	r0, r5
+ 232 00ca FFF7FEFF 		bl	netif_add
+ 233              	.LVL7:
+  91:../../CM7/LWIP/App/lwip.c **** 
+ 234              		.loc 1 91 3 view .LVU46
+ 235 00ce 2846     		mov	r0, r5
+ 236 00d0 FFF7FEFF 		bl	netif_set_default
+ 237              	.LVL8:
+  94:../../CM7/LWIP/App/lwip.c **** 
+ 238              		.loc 1 94 3 view .LVU47
+ 239 00d4 2846     		mov	r0, r5
+ 240 00d6 FFF7FEFF 		bl	netif_set_up
+ 241              	.LVL9:
+ARM GAS  /tmp/ccsA8zuD.s 			page 9
+
+
+  97:../../CM7/LWIP/App/lwip.c **** 
+ 242              		.loc 1 97 3 view .LVU48
+ 243 00da 0C49     		ldr	r1, .L10+36
+ 244 00dc 2846     		mov	r0, r5
+ 245 00de FFF7FEFF 		bl	netif_set_link_callback
+ 246              	.LVL10:
+ 102:../../CM7/LWIP/App/lwip.c **** 
+ 247              		.loc 1 102 1 is_stmt 0 view .LVU49
+ 248 00e2 05B0     		add	sp, sp, #20
+ 249              	.LCFI3:
+ 250              		.cfi_def_cfa_offset 20
+ 251              		@ sp needed
+ 252 00e4 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 253              	.L11:
+ 254 00e6 00BF     		.align	2
+ 255              	.L10:
+ 256 00e8 00000000 		.word	.LANCHOR1
+ 257 00ec 00000000 		.word	.LANCHOR2
+ 258 00f0 00000000 		.word	.LANCHOR3
+ 259 00f4 00000000 		.word	.LANCHOR4
+ 260 00f8 00000000 		.word	.LANCHOR5
+ 261 00fc 00000000 		.word	.LANCHOR6
+ 262 0100 00000000 		.word	.LANCHOR7
+ 263 0104 00000000 		.word	ethernet_input
+ 264 0108 00000000 		.word	ethernetif_init
+ 265 010c 00000000 		.word	ethernet_link_status_updated
+ 266              		.cfi_endproc
+ 267              	.LFE169:
+ 269              		.section	.text.MX_LWIP_Process,"ax",%progbits
+ 270              		.align	1
+ 271              		.global	MX_LWIP_Process
+ 272              		.syntax unified
+ 273              		.thumb
+ 274              		.thumb_func
+ 275              		.fpu fpv5-d16
+ 277              	MX_LWIP_Process:
+ 278              	.LFB171:
+ 143:../../CM7/LWIP/App/lwip.c **** /* USER CODE BEGIN 4_1 */
+ 279              		.loc 1 143 1 is_stmt 1 view -0
+ 280              		.cfi_startproc
+ 281              		@ args = 0, pretend = 0, frame = 0
+ 282              		@ frame_needed = 0, uses_anonymous_args = 0
+ 283 0000 10B5     		push	{r4, lr}
+ 284              	.LCFI4:
+ 285              		.cfi_def_cfa_offset 8
+ 286              		.cfi_offset 4, -8
+ 287              		.cfi_offset 14, -4
+ 146:../../CM7/LWIP/App/lwip.c **** 
+ 288              		.loc 1 146 3 view .LVU51
+ 289 0002 054C     		ldr	r4, .L14
+ 290 0004 2046     		mov	r0, r4
+ 291 0006 FFF7FEFF 		bl	ethernetif_input
+ 292              	.LVL11:
+ 151:../../CM7/LWIP/App/lwip.c **** 
+ 293              		.loc 1 151 3 view .LVU52
+ 294 000a FFF7FEFF 		bl	sys_check_timeouts
+ 295              	.LVL12:
+ARM GAS  /tmp/ccsA8zuD.s 			page 10
+
+
+ 153:../../CM7/LWIP/App/lwip.c **** 
+ 296              		.loc 1 153 3 view .LVU53
+ 297 000e 2046     		mov	r0, r4
+ 298 0010 FFF7FEFF 		bl	Ethernet_Link_Periodic_Handle
+ 299              	.LVL13:
+ 157:../../CM7/LWIP/App/lwip.c **** 
+ 300              		.loc 1 157 1 is_stmt 0 view .LVU54
+ 301 0014 10BD     		pop	{r4, pc}
+ 302              	.L15:
+ 303 0016 00BF     		.align	2
+ 304              	.L14:
+ 305 0018 00000000 		.word	.LANCHOR7
+ 306              		.cfi_endproc
+ 307              	.LFE171:
+ 309              		.global	GATEWAY_ADDRESS
+ 310              		.global	NETMASK_ADDRESS
+ 311              		.global	IP_ADDRESS
+ 312              		.global	gw
+ 313              		.global	netmask
+ 314              		.global	ipaddr
+ 315              		.global	gnetif
+ 316              		.global	EthernetLinkTimer
+ 317              		.section	.bss.EthernetLinkTimer,"aw",%nobits
+ 318              		.align	2
+ 319              		.set	.LANCHOR0,. + 0
+ 322              	EthernetLinkTimer:
+ 323 0000 00000000 		.space	4
+ 324              		.section	.bss.GATEWAY_ADDRESS,"aw",%nobits
+ 325              		.align	2
+ 326              		.set	.LANCHOR3,. + 0
+ 329              	GATEWAY_ADDRESS:
+ 330 0000 00000000 		.space	4
+ 331              		.section	.bss.IP_ADDRESS,"aw",%nobits
+ 332              		.align	2
+ 333              		.set	.LANCHOR1,. + 0
+ 336              	IP_ADDRESS:
+ 337 0000 00000000 		.space	4
+ 338              		.section	.bss.NETMASK_ADDRESS,"aw",%nobits
+ 339              		.align	2
+ 340              		.set	.LANCHOR2,. + 0
+ 343              	NETMASK_ADDRESS:
+ 344 0000 00000000 		.space	4
+ 345              		.section	.bss.gnetif,"aw",%nobits
+ 346              		.align	2
+ 347              		.set	.LANCHOR7,. + 0
+ 350              	gnetif:
+ 351 0000 00000000 		.space	52
+ 351      00000000 
+ 351      00000000 
+ 351      00000000 
+ 351      00000000 
+ 352              		.section	.bss.gw,"aw",%nobits
+ 353              		.align	2
+ 354              		.set	.LANCHOR6,. + 0
+ 357              	gw:
+ 358 0000 00000000 		.space	4
+ 359              		.section	.bss.ipaddr,"aw",%nobits
+ARM GAS  /tmp/ccsA8zuD.s 			page 11
+
+
+ 360              		.align	2
+ 361              		.set	.LANCHOR4,. + 0
+ 364              	ipaddr:
+ 365 0000 00000000 		.space	4
+ 366              		.section	.bss.netmask,"aw",%nobits
+ 367              		.align	2
+ 368              		.set	.LANCHOR5,. + 0
+ 371              	netmask:
+ 372 0000 00000000 		.space	4
+ 373              		.text
+ 374              	.Letext0:
+ 375              		.file 2 "/usr/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h"
+ 376              		.file 3 "../../Middlewares/Third_Party/LwIP/src/include/lwip/arch.h"
+ 377              		.file 4 "../../Middlewares/Third_Party/LwIP/src/include/lwip/err.h"
+ 378              		.file 5 "../../Middlewares/Third_Party/LwIP/src/include/lwip/pbuf.h"
+ 379              		.file 6 "../../Middlewares/Third_Party/LwIP/src/include/lwip/ip4_addr.h"
+ 380              		.file 7 "../../Middlewares/Third_Party/LwIP/src/include/lwip/ip_addr.h"
+ 381              		.file 8 "../../Middlewares/Third_Party/LwIP/src/include/lwip/netif.h"
+ 382              		.file 9 "../../CM7/LWIP/Target/ethernetif.h"
+ 383              		.file 10 "../../Middlewares/Third_Party/LwIP/src/include/lwip/timeouts.h"
+ 384              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+ 385              		.file 12 "../../Middlewares/Third_Party/LwIP/src/include/lwip/init.h"
+ 386              		.file 13 "../../Middlewares/Third_Party/LwIP/src/include/lwip/memp.h"
+ARM GAS  /tmp/ccsA8zuD.s 			page 12
+
+
+DEFINED SYMBOLS
+                            *ABS*:0000000000000000 lwip.c
+     /tmp/ccsA8zuD.s:17     .text.ethernet_link_status_updated:0000000000000000 $t
+     /tmp/ccsA8zuD.s:24     .text.ethernet_link_status_updated:0000000000000000 ethernet_link_status_updated
+     /tmp/ccsA8zuD.s:41     .text.Ethernet_Link_Periodic_Handle:0000000000000000 $t
+     /tmp/ccsA8zuD.s:47     .text.Ethernet_Link_Periodic_Handle:0000000000000000 Ethernet_Link_Periodic_Handle
+     /tmp/ccsA8zuD.s:93     .text.Ethernet_Link_Periodic_Handle:0000000000000024 $d
+     /tmp/ccsA8zuD.s:98     .text.MX_LWIP_Init:0000000000000000 $t
+     /tmp/ccsA8zuD.s:105    .text.MX_LWIP_Init:0000000000000000 MX_LWIP_Init
+     /tmp/ccsA8zuD.s:256    .text.MX_LWIP_Init:00000000000000e8 $d
+     /tmp/ccsA8zuD.s:270    .text.MX_LWIP_Process:0000000000000000 $t
+     /tmp/ccsA8zuD.s:277    .text.MX_LWIP_Process:0000000000000000 MX_LWIP_Process
+     /tmp/ccsA8zuD.s:305    .text.MX_LWIP_Process:0000000000000018 $d
+     /tmp/ccsA8zuD.s:329    .bss.GATEWAY_ADDRESS:0000000000000000 GATEWAY_ADDRESS
+     /tmp/ccsA8zuD.s:343    .bss.NETMASK_ADDRESS:0000000000000000 NETMASK_ADDRESS
+     /tmp/ccsA8zuD.s:336    .bss.IP_ADDRESS:0000000000000000 IP_ADDRESS
+     /tmp/ccsA8zuD.s:357    .bss.gw:0000000000000000 gw
+     /tmp/ccsA8zuD.s:371    .bss.netmask:0000000000000000 netmask
+     /tmp/ccsA8zuD.s:364    .bss.ipaddr:0000000000000000 ipaddr
+     /tmp/ccsA8zuD.s:350    .bss.gnetif:0000000000000000 gnetif
+     /tmp/ccsA8zuD.s:322    .bss.EthernetLinkTimer:0000000000000000 EthernetLinkTimer
+     /tmp/ccsA8zuD.s:318    .bss.EthernetLinkTimer:0000000000000000 $d
+     /tmp/ccsA8zuD.s:325    .bss.GATEWAY_ADDRESS:0000000000000000 $d
+     /tmp/ccsA8zuD.s:332    .bss.IP_ADDRESS:0000000000000000 $d
+     /tmp/ccsA8zuD.s:339    .bss.NETMASK_ADDRESS:0000000000000000 $d
+     /tmp/ccsA8zuD.s:346    .bss.gnetif:0000000000000000 $d
+     /tmp/ccsA8zuD.s:353    .bss.gw:0000000000000000 $d
+     /tmp/ccsA8zuD.s:360    .bss.ipaddr:0000000000000000 $d
+     /tmp/ccsA8zuD.s:367    .bss.netmask:0000000000000000 $d
+
+UNDEFINED SYMBOLS
+HAL_GetTick
+ethernet_link_check_state
+lwip_init
+netif_add
+netif_set_default
+netif_set_up
+netif_set_link_callback
+ethernet_input
+ethernetif_init
+ethernetif_input
+sys_check_timeouts
